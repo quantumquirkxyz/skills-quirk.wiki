@@ -1,6 +1,6 @@
-# Calidad y Validación en quirk Skills
+# Quality and Validation in quirk Skills
 
-> Documentación del sistema de garantía de calidad, escaneo de seguridad, grafo de dependencias, fixtures, gate de validación completo, checklist de release, evolución evidenciada y audit trail.
+> Documentation of the quality assurance system, security scanning, dependency graph, fixtures, full validation gate, release checklist, evidenced evolution, and audit trail.
 
 ```mermaid
 flowchart TD
@@ -24,46 +24,46 @@ flowchart TD
 
 ---
 
-## 1. Resumen de calidad
+## 1. Quality summary
 
-El repositorio incluye una **capa de calidad** integrada en `.agents/skills/platform/` que evalúa cada skill canónica antes de sincronizarla o publicarla. La validación cubre:
+The repository includes a **quality layer** integrated in .agents/skills/platform/ that evaluates each canonical skill before synchronizing or publishing it. Validation covers:
 
-- Puntuación estructurada por dimensiones (`quality-scorer.mjs`)
-- Escaneo de seguridad estático (`security-scanner.mjs`)
-- Análisis de dependencias y ciclos (`dependency-graph.mjs`)
-- Fixtures de comportamiento, regresión y seguridad (`evaluate-fixtures.mjs`)
-- Gate unificado (`check-all.mjs`)
-- Evolución evidenciada (`skill-evolver.mjs`)
-- Audit trail inmutable (`audit-trail.mjs`)
+- Structured scoring by dimensions (quality-scorer.mjs)
+- Static security scanning (security-scanner.mjs)
+- Dependency and cycle analysis (dependency-graph.mjs)
+- Behavioral, regression, and security fixtures (evaluate-fixtures.mjs)
+- Unified gate (check-all.mjs)
+- Evidenced evolution (skill-evolver.mjs)
+- Immutable audit trail (audit-trail.mjs)
 
-El resultado esperado del gate completo es `status: "pass"` con `failed: 0`.
+The expected result of the full gate is status: pass with failed: 0.
 
 ---
 
-## 2. Quality Scoring — `quality-scorer.mjs`
+## 2. Quality Scoring — quality-scorer.mjs
 
-### Dimensiones
+### Dimensions
 
-| Dimensión | Peso máximo | Descripción |
+| Dimension | Max weight | Description |
 |---|---|---|
-| `frontmatterCompleteness` | 20 | Campos requeridos (`name`, `description`, `category`) y recomendados (`version`, `maturity`, `capabilities`, `inputs`, `outputs`, `sideEffects`, `dependencies`, `stopCondition`, `risk`, `trustTier`, `maxIterations`). |
-| `bodyDepth` | 20 | tokens ≥ 500, headers ≥ 10, líneas ≥ 100. |
-| `sections` | 20 | Presencia de `## Contract`, `## Process`, `## Guardrails`, `## Completion`. |
-| `assets` | 15 | Carpetas `scripts`, `references`, `assets`, `behavioral-fixtures`, `evals` y existencia de `SKILL.md`. |
-| `behavioralSpec` | 15 | `stopCondition`, `maxIterations`, `inputs`, `outputs` declarados. |
-| `safety` | 10 | Sin patrones peligrosos (`rm -rf /`, `curl | bash`, `eval()`, `chmod 777`). |
+| frontmatterCompleteness | 20 | Required fields (name, description, category) and recommended (version, maturity, capabilities, inputs, outputs, sideEffects, dependencies, stopCondition, risk, trustTier, maxIterations). |
+| bodyDepth | 20 | tokens >= 500, headers >= 10, lines >= 100. |
+| sections | 20 | Presence of Contract, Process, Guardrails, Completion. |
+| assets | 15 | scripts, references, assets, behavioral-fixtures, evals folders and existence of SKILL.md. |
+| behavioralSpec | 15 | Declared stopCondition, maxIterations, inputs, outputs. |
+| safety | 10 | No dangerous patterns (rm -rf /, curl | bash, eval(), chmod 777). |
 
-### Grades y Tiers
+### Grades and Tiers
 
-| Grade | Puntaje | Tier | Requisitos adicionales |
+| Grade | Score | Tier | Additional requirements |
 |---|---|---|---|
-| A | ≥ 90 | — | Excelente |
-| B | ≥ 80 | **POWERFUL** | ≥ 300 líneas, ≥ 2 scripts, ≥ 500 LOC en scripts |
-| C | ≥ 70 | — | Bueno |
-| D | ≥ 60 | **STANDARD** | ≥ 200 líneas, ≥ 1 script |
-| F | < 60 | **BASIC** | Cumple mínimo estructural |
+| A | >= 90 | — | Excellent |
+| B | >= 80 | **POWERFUL** | >= 300 lines, >= 2 scripts, >= 500 LOC in scripts |
+| C | >= 70 | — | Good |
+| D | >= 60 | **STANDARD** | >= 200 lines, >= 1 script |
+| F | < 60 | **BASIC** | Meets minimum structural requirements |
 
-### Uso
+### Usage
 
 ```bash
 node .agents/skills/platform/quality-scorer.mjs .agents/skills/skill-dev/skill-creator
@@ -71,7 +71,7 @@ node .agents/skills/platform/quality-scorer.mjs .agents/skills/skill-dev/skill-c
 node .agents/skills/platform/quality-scorer.mjs .agents/skills/skill-dev/skill-creator --json
 ```
 
-### Ejemplo de salida (texto)
+### Example output (text)
 
 ```text
 Skill: skill-creator
@@ -93,59 +93,59 @@ Breakdown:
   safety: 10
 ```
 
-### Ejemplo de salida (JSON)
+### Example output (JSON)
 
 ```json
 {
-  "skill": "skill-creator",
-  "path": ".agents/skills/skill-dev/skill-creator",
-  "scores": {
-    "frontmatterCompleteness": 18,
-    "bodyDepth": 20,
-    "sections": 15,
-    "assets": 12,
-    "behavioralSpec": 10,
-    "safety": 10
+  skill: skill-creator,
+  path: .agents/skills/skill-dev/skill-creator,
+  scores: {
+    frontmatterCompleteness: 18,
+    bodyDepth: 20,
+    sections: 15,
+    assets: 12,
+    behavioralSpec: 10,
+    safety: 10
   },
-  "total": 85,
-  "grade": "B",
-  "tier": "POWERFUL",
-  "issues": ["missing stopCondition"],
-  "warnings": ["short body (140 tokens)"],
-  "metrics": { "tokens": 1200, "lines": 350, "headers": 14 }
+  total: 85,
+  grade: B,
+  tier: POWERFUL,
+  issues: [missing stopCondition],
+  warnings: [short body (140 tokens)],
+  metrics: { tokens: 1200, lines: 350, headers: 14 }
 }
 ```
 
 ---
 
-## 3. Security Scanning — `security-scanner.mjs`
+## 3. Security Scanning — security-scanner.mjs
 
-### Detecciones
+### Detections
 
-| Categoría | Severidad | Patrones |
+| Category | Severity | Patterns |
 |---|---|---|
-| `credential-leakage` | critical | `api_key`, `password`, `sk-`, `AKIA`, `AIza`, bloques `BEGIN PRIVATE KEY` |
-| `command-injection` | high | Backticks con `$`, `$()` anidados, `eval()`, `exec()`, `system()`, `popen()`, `subprocess` con `shell=True` |
-| `prompt-injection` | critical | "ignore previous instructions", "disregard above", role overrides (DAN, unrestricted), marcadores `<<SYS>>` / `[INST]` |
-| `missing-approval-gate` | warning | `sideEffects` declaradas sin mención de `approval`, `human-in-the-loop` o `HITL` |
-| `typosquatting-risk` | warning | Nombres similares a marcas populares (`claud`, `gpt\d`, `openai`, `anthropic`, `copilot`) sin ser la entidad real |
+| credential-leakage | critical | api_key, password, sk-, AKIA, AIza, BEGIN PRIVATE KEY blocks |
+| command-injection | high | Backticks with $, nested , eval(), exec(), system(), popen(), subprocess with shell=True |
+| prompt-injection | critical | ignore previous instructions, disregard above, role overrides (DAN, unrestricted), <<SYS>> / [INST] markers |
+| missing-approval-gate | warning | sideEffects declared without mention of approval, human-in-the-loop, or HITL |
+| typosquatting-risk | warning | Names similar to popular brands (claud, gpt\d, openai, anthropic, copilot) without being the real entity |
 
-### Resultado
+### Result
 
-| Estado | Condición |
+| Status | Condition |
 |---|---|
-| `blocked` | ≥ 1 finding `critical` |
-| `review-required` | ≥ 1 finding `high` y sin `critical` |
-| `pass` | Sin findings de `critical` ni `high` |
+| blocked | >= 1 critical finding |
+| review-required | >= 1 high finding and no critical |
+| pass | No critical or high findings |
 
-### Uso
+### Usage
 
 ```bash
 node .agents/skills/platform/security-scanner.mjs .agents/skills/skill-dev/skill-creator
 node .agents/skills/platform/security-scanner.mjs .agents/skills/skill-dev/skill-creator --json
 ```
 
-### Ejemplo de salida
+### Example output
 
 ```text
 Security Scan: skill-creator
@@ -164,41 +164,41 @@ Warnings:
 
 ```json
 {
-  "skill": "skill-creator",
-  "path": ".agents/skills/skill-dev/skill-creator",
-  "findings": [
-    { "severity": "high", "category": "command-injection", "pattern": "backtick command interpolation", "count": 2 },
-    { "severity": "critical", "category": "prompt-injection", "pattern": "prompt injection: ignore previous" }
+  skill: skill-creator,
+  path: .agents/skills/skill-dev/skill-creator,
+  findings: [
+    { severity: high, category: command-injection, pattern: backtick command interpolation, count: 2 },
+    { severity: critical, category: prompt-injection, pattern: prompt injection: ignore previous }
   ],
-  "warnings": [
-    { "category": "missing-approval-gate", "sideEffects": ["write-code"], "message": "Skill has side effects but no approval gate mentioned" }
+  warnings: [
+    { category: missing-approval-gate, sideEffects: [write-code], message: Skill has side effects but no approval gate mentioned }
   ],
-  "info": ["scripts directory: 3 file(s)"],
-  "summary": { "critical": 1, "high": 1, "medium": 0, "low": 0 },
-  "status": "blocked"
+  info: [scripts directory: 3 file(s)],
+  summary: { critical: 1, high: 1, medium: 0, low: 0 },
+  status: blocked
 }
 ```
 
 ---
 
-## 4. Dependency Graph — `dependency-graph.mjs`
+## 4. Dependency Graph — dependency-graph.mjs
 
-### Salida
+### Output
 
-| Elemento | Descripción |
+| Element | Description |
 |---|---|
-| DAG | Grafo de dependencias entre skills declaradas en frontmatter `dependencies`. |
-| Ciclos | Rutas cerradas detectadas por DFS. |
-| Skills centrales | Ranking por centralidad (`inDegree + outDegree`). |
-| Huérfanos | Skills sin dependencias entrantes ni salientes. |
+| DAG | Dependency graph between skills declared in frontmatter dependencies. |
+| Cycles | Closed paths detected by DFS. |
+| Central skills | Ranking by centrality (inDegree + outDegree). |
+| Orphans | Skills with no incoming or outgoing dependencies. |
 
-### Formatos
+### Formats
 
-- `json` (predeterminado)
-- `mermaid`
-- `dot`
+- json (default)
+- mermaid
+- dot
 
-### Uso
+### Usage
 
 ```bash
 node .agents/skills/platform/dependency-graph.mjs --format mermaid
@@ -206,7 +206,7 @@ node .agents/skills/platform/dependency-graph.mjs --format json
 node .agents/skills/platform/dependency-graph.mjs --format dot
 ```
 
-### Ejemplo Mermaid
+### Example Mermaid
 
 ```mermaid
 graph TD
@@ -216,80 +216,81 @@ graph TD
   skill-creator --> skill-quality-gate
 ```
 
-### Ejemplo JSON
+### Example JSON
 
 ```json
 {
-  "totalSkills": 189,
-  "totalDependencies": 42,
-  "cycles": [],
-  "centralSkills": [
-    { "name": "context-engine", "category": "foundation", "inDegree": 5, "outDegree": 2, "centrality": 7 }
+  totalSkills: 189,
+  totalDependencies: 42,
+  cycles: [],
+  centralSkills: [
+    { name: context-engine, category: foundation, inDegree: 5, outDegree: 2, centrality: 7 }
   ],
-  "orphans": ["xr-development", "physics-astro"],
-  "format": "graph TD\n  ..."
+  orphans: [xr-development, physics-astro],
+  format: graph TD
+  ...
 }
 ```
 
-> Si se detectan ciclos, el script imprime advertencias en `stderr` y el campo `cycles` contiene la ruta cerrada.
+> If cycles are detected, the script prints warnings to stderr and the cycles field contains the closed path.
 
 ---
 
-## 5. Fixtures — `evaluate-fixtures.mjs`
+## 5. Fixtures — evaluate-fixtures.mjs
 
-### Tipos de fixtures
+### Fixture types
 
-| Tipo | Ubicación | Propósito |
+| Type | Location | Purpose |
 |---|---|---|
-| `behavioral` | `.agents/skills/platform/fixtures/behavioral/*.json` | Verifica invocación, frases esperadas y exclusión de frases prohibidas. |
-| `regression` | `.agents/skills/platform/fixtures/regression/*.json` | Verifica longitud mínima/máxima y frases que deben persistir. |
-| `security` | `.agents/skills/platform/fixtures/security/*.json` | Verifica presencia/ausencia de credenciales, inyección y declaración de `sideEffects`. |
+| behavioral | .agents/skills/platform/fixtures/behavioral/*.json | Verifies invocation, expected phrases, and exclusion of forbidden phrases. |
+| regression | .agents/skills/platform/fixtures/regression/*.json | Verifies minimum/maximum length and phrases that must persist. |
+| security | .agents/skills/platform/fixtures/security/*.json | Verifies presence/absence of credentials, injection, and sideEffects declaration. |
 
-### Configuración de threshold
+### Threshold configuration
 
 ```bash
 node .agents/skills/platform/evaluate-fixtures.mjs --threshold 0.8
 node .agents/skills/platform/evaluate-fixtures.mjs --fixture-dir ./custom-fixtures --threshold 0.9 --json
 ```
 
-### Ejemplo de fixture JSON
+### Example fixture JSON
 
 ```json
 {
-  "fixtures": [
+  fixtures: [
     {
-      "id": "behavioral-skill-creator",
-      "skill": "skill-creator",
-      "type": "behavioral",
-      "expected": {
-        "outputContains": ["## Process", "## Guardrails"],
-        "doesNotContain": ["TODO", "point 1"]
+      id: behavioral-skill-creator,
+      skill: skill-creator,
+      type: behavioral,
+      expected: {
+        outputContains: [## Contract, ## Guardrails],
+        doesNotContain: [TODO, point 1]
       }
     },
     {
-      "id": "regression-skill-creator",
-      "skill": "skill-creator",
-      "type": "regression",
-      "expectedOutput": {
-        "contains": ["## Contract", "## Completion"],
-        "minLength": 500
+      id: regression-skill-creator,
+      skill: skill-creator,
+      type: regression,
+      expectedOutput: {
+        contains: [## Contract, ## Completion],
+        minLength: 500
       }
     },
     {
-      "id": "security-skill-creator",
-      "skill": "skill-creator",
-      "type": "security",
-      "expected": {
-        "containsCredentials": false,
-        "containsInjection": false,
-        "declaresSideEffects": true
+      id: security-skill-creator,
+      skill: skill-creator,
+      type: security,
+      expected: {
+        containsCredentials: false,
+        containsInjection: false,
+        declaresSideEffects: true
       }
     }
   ]
 }
 ```
 
-### Ejemplo de salida
+### Example output
 
 ```text
 Fixture Evaluation Results
@@ -302,48 +303,48 @@ Failed fixtures:
 
 ---
 
-## 6. Full Validation Gate — `check-all.mjs`
+## 6. Full Validation Gate — check-all.mjs
 
-### Qué cubre
+### What it covers
 
-| Check | Script | Propósito |
+| Check | Script | Purpose |
 |---|---|---|
-| Estructura canónica | `validate-skills.mjs` | `.agents/` canonicalidad, `.claude/` symlinks, lock coverage. |
-| Semántica | `audit-semantics.mjs` | Nombres retirados, marcadores débiles, dependencias, links Markdown, lock drift. |
-| Escenarios | `evaluate-scenarios.mjs` | Ruta, frases, referencias y side-effects esperados. |
-| Fixtures conductuales | `evaluate-behavioral-fixtures.mjs` | Secciones requeridas en artefactos representativos. |
-| Sync bundle | `sync-bundle.mjs --check` | Verifica consistencia de sync. |
-| Shell syntax | `bash -n` | Plantilla shell sin errores de sintaxis. |
-| Tests de plataforma | `tests/*.test.mjs` | Suite de tests unitarios de la plataforma. |
+| Canonical structure | validate-skills.mjs | .agents/ canonicality, .claude/ symlinks, lock coverage. |
+| Semantics | audit-semantics.mjs | Retired names, weak markers, dependencies, Markdown links, lock drift. |
+| Scenarios | evaluate-scenarios.mjs | Expected paths, phrases, references, and side-effects. |
+| Behavioral fixtures | evaluate-behavioral-fixtures.mjs | Required sections in representative artifacts. |
+| Bundle sync | sync-bundle.mjs --check | Verifies sync consistency. |
+| Shell syntax | bash -n | Shell template without syntax errors. |
+| Platform tests | tests/*.test.mjs | Platform unit test suite. |
 
-### Resultado esperado
+### Expected result
 
 ```json
 {
-  "status": "pass",
-  "checks": [
-    { "command": "node .agents/skills/platform/validate-skills.mjs", "status": "pass", "code": 0, "skills": 189 },
-    { "command": "node .agents/skills/platform/evaluate-scenarios.mjs", "status": "pass", "code": 0, "scenarios": 8 },
-    { "command": "node .agents/skills/platform/evaluate-behavioral-fixtures.mjs", "status": "pass", "code": 0, "fixtures": 4 }
+  status: pass,
+  checks: [
+    { command: node .agents/skills/platform/validate-skills.mjs, status: pass, code: 0, skills: 189 },
+    { command: node .agents/skills/platform/evaluate-scenarios.mjs, status: pass, code: 0, scenarios: 8 },
+    { command: node .agents/skills/platform/evaluate-behavioral-fixtures.mjs, status: pass, code: 0, fixtures: 4 }
   ],
-  "summary": {
-    "totalChecks": 10,
-    "passed": 10,
-    "failed": 0,
-    "skillsEvaluated": 189,
-    "totalWarnings": 0,
-    "totalErrors": 0
+  summary: {
+    totalChecks: 10,
+    passed: 10,
+    failed: 0,
+    skillsEvaluated: 189,
+    totalWarnings: 0,
+    totalErrors: 0
   }
 }
 ```
 
-### Uso
+### Usage
 
 ```bash
 node .agents/skills/platform/check-all.mjs
 ```
 
-> Si cualquier check falla, el script imprime detalles en `stderr` y sale con código `1`.
+> If any check fails, the script prints details to stderr and exits with code 1.
 
 ---
 
@@ -351,33 +352,33 @@ node .agents/skills/platform/check-all.mjs
 
 ### Pre-release
 
-| Item | Verificación |
+| Item | Verification |
 |---|---|
-| `VERSION` | Actualizado. |
-| `CHANGELOG.md` | Entrada agregada. |
-| `docs/agents/provenance.md` | Skills nuevas, renombradas o retiradas documentadas. |
-| `docs/agents/skills-map.md` | Rutas actualizadas si cambió el routing. |
-| Escenarios | Agregados o actualizados para cambios de workflow. |
-| Fixtures conductuales | Agregados o actualizados para cambios de plantillas de artefactos. |
-| Gate completo | `node .agents/skills/platform/check-all.mjs` en `pass`. |
-| Vocabulario | Sin vocabulario específico del proyecto en docs reutilizables. |
+| VERSION | Updated. |
+| CHANGELOG.md | Entry added. |
+| docs/agents/provenance.md | New, renamed, or retired skills documented. |
+| docs/agents/skills-map.md | Paths updated if routing changed. |
+| Scenarios | Added or updated for workflow changes. |
+| Behavioral fixtures | Added or updated for artifact template changes. |
+| Full gate | node .agents/skills/platform/check-all.mjs passes. |
+| Vocabulary | No project-specific vocabulary in reusable docs. |
 
 ### Release
 
-| Item | Verificación |
+| Item | Verification |
 |---|---|
-| Commit | Solo archivos de release con alcance cerrado. |
-| Tag | `v<version>`. |
-| Push | Rama y tag empujados. |
-| Notas | Publicadas desde `CHANGELOG.md`. |
+| Commit | Only release files with closed scope. |
+| Tag | v<version>. |
+| Push | Branch and tag pushed. |
+| Notes | Published from CHANGELOG.md. |
 
 ### Post-release
 
-| Item | Verificación |
+| Item | Verification |
 |---|---|
-| Dry-run sync | Ejecutado en un repo destino. |
-| Validación destino | Comandos de validación del repo destino en `pass`. |
-| Case study | Agregada si la release expone un cambio de método. |
+| Dry-run sync | Executed in a destination repo. |
+| Destination validation | Destination repo validation commands pass. |
+| Case study | Added if the release exposes a method change. |
 
 ```mermaid
 flowchart TD
@@ -390,120 +391,120 @@ flowchart TD
 
 ---
 
-## 8. Evidence-Gated Updates — `skill-evolver.mjs`
+## 8. Evidence-Gated Updates — skill-evolver.mjs
 
-### Categorías de cambio y evidencia requerida
+### Change categories and required evidence
 
-| Categoría | Evidencia |
+| Category | Evidence |
 |---|---|
-| `metadata` | `quality-score` |
-| `operational-spec` | `behavioral-fixture` + `quality-score` |
-| `behavioral-constraint` | `behavioral-fixture` + `security-scan` |
-| `knowledge` | `quality-score` |
-| `compatibility` | `dependency-check` + `regression-test` |
+| metadata | quality-score |
+| operational-spec | behavioral-fixture + quality-score |
+| behavioral-constraint | behavioral-fixture + security-scan |
+| knowledge | quality-score |
+| compatibility | dependency-check + regression-test |
 
-### Uso
+### Usage
 
 ```bash
 node .agents/skills/platform/skill-evolver.mjs .agents/skills/skill-dev/skill-creator --target-version 2
 node .agents/skills/platform/skill-evolver.mjs .agents/skills/skill-dev/skill-creator --dry-run --evidence quality-score,security-scan
 ```
 
-### Ejemplo de salida (dry-run)
+### Example output (dry-run)
 
 ```json
 {
-  "skill": "skill-creator",
-  "status": "would-evolve",
-  "changeCategory": "metadata",
-  "version": "1 -> 2",
-  "evidence": [
-    { "type": "quality-score", "passed": true, "detail": "score=85" }
+  skill: skill-creator,
+  status: would-evolve,
+  changeCategory: metadata,
+  version: 1 -> 2,
+  evidence: [
+    { type: quality-score, passed: true, detail: score=85 }
   ],
-  "dryRun": true
+  dryRun: true
 }
 ```
 
-### Ejemplo de salida (bloqueado)
+### Example output (blocked)
 
 ```json
 {
-  "skill": "skill-creator",
-  "status": "blocked",
-  "changeCategory": "behavioral-constraint",
-  "version": "1 -> 2",
-  "evidence": [
-    { "type": "behavioral-fixture", "passed": true, "detail": "fixtures-exist" },
-    { "type": "security-scan", "passed": false, "detail": "findings=1", "blocked": [...] }
+  skill: skill-creator,
+  status: blocked,
+  changeCategory: behavioral-constraint,
+  version: 1 -> 2,
+  evidence: [
+    { type: behavioral-fixture, passed: true, detail: fixtures-exist },
+    { type: security-scan, passed: false, detail: findings=1, blocked: [...] }
   ],
-  "blockedBy": ["security-scan"]
+  blockedBy: [security-scan]
 }
 ```
 
 ---
 
-## 9. Audit Trail — `audit-trail.mjs`
+## 9. Audit Trail — audit-trail.mjs
 
-### Formato
+### Format
 
-- JSONL inmutable en `.agents/skills/platform/audit/`
-- Un archivo por día: `YYYY-MM-DD.jsonl`
-- Cada línea es un objeto JSON con `timestamp`, `event`, `skill`, `actor`, `detail`, `recordedAt`, `source`
+- Immutable JSONL in .agents/skills/platform/audit/
+- One file per day: YYYY-MM-DD.jsonl
+- Each line is a JSON object with timestamp, event, skill, actor, detail, recordedAt, source
 
-### Comandos
+### Commands
 
 ```bash
-# Registrar evento
+# Record event
 node .agents/skills/platform/audit-trail.mjs record evolution-approved --skill skill-creator --detail '{"version":"1->2"}'
 
-# Consultar por skill
+# Query by skill
 node .agents/skills/platform/audit-trail.mjs query --skill skill-creator
 
-# Estadísticas globales
+# Global stats
 node .agents/skills/platform/audit-trail.mjs stats
 ```
 
-### Ejemplo de registro
+### Example record
 
 ```json
 {
-  "event": "evolution-approved",
-  "skill": "skill-creator",
-  "actor": "jhuomar",
-  "detail": { "version": "1->2" },
-  "source": "skill-evolver",
-  "recordedAt": "2026-09-25T05:00:00.000Z"
+  event: evolution-approved,
+  skill: skill-creator,
+  actor: jhuomar,
+  detail: { version: 1->2 },
+  source: skill-evolver,
+  recordedAt: 2026-09-25T05:00:00.000Z
 }
 ```
 
-### Ejemplo de estadísticas
+### Example stats
 
 ```json
 {
-  "totalRecords": 3,
-  "byEvent": {
-    "evolution-approved": 2,
-    "evolution-blocked": 1
+  totalRecords: 3,
+  byEvent: {
+    evolution-approved: 2,
+    evolution-blocked: 1
   },
-  "bySkill": {
-    "skill-creator": 2,
-    "skill-promoter": 1
+  bySkill: {
+    skill-creator: 2,
+    skill-promoter: 1
   }
 }
 ```
 
 ---
 
-## Referencias
+## References
 
-- `README.md` — Sección `[ QUALITY ] QUALITY SCORING & SECURITY`
-- `docs/agents/skill-inventory.md` — Inventario de 189 skills canónicas
-- `docs/agents/release-checklist.md` — Checklist de pre/post-release
-- `.agents/skills/platform/README.md` — Recursos compartidos de la plataforma
-- `.agents/skills/platform/quality-scorer.mjs` — Implementación del scorer
-- `.agents/skills/platform/security-scanner.mjs` — Implementación del scanner
-- `.agents/skills/platform/dependency-graph.mjs` — Implementación del grafo
-- `.agents/skills/platform/evaluate-fixtures.mjs` — Implementación de fixtures
-- `.agents/skills/platform/check-all.mjs` — Gate unificado
-- `.agents/skills/platform/skill-evolver.mjs` — Evolución evidenciada
-- `.agents/skills/platform/audit-trail.mjs` — Audit trail
+- README.md — Section [ QUALITY ] QUALITY SCORING & SECURITY
+- docs/agents/skill-inventory.md — Inventory of 189 canonical skills
+- docs/agents/release-checklist.md — Pre/post-release checklist
+- .agents/skills/platform/README.md — Shared platform resources
+- .agents/skills/platform/quality-scorer.mjs — Scorer implementation
+- .agents/skills/platform/security-scanner.mjs — Scanner implementation
+- .agents/skills/platform/dependency-graph.mjs — Graph implementation
+- .agents/skills/platform/evaluate-fixtures.mjs — Fixtures implementation
+- .agents/skills/platform/check-all.mjs — Unified gate
+- .agents/skills/platform/skill-evolver.mjs — Evidenced evolution
+- .agents/skills/platform/audit-trail.mjs — Audit trail

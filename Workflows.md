@@ -1,53 +1,53 @@
-# Workflows — Guía de flujos de trabajo
+# Workflows — Workflow Guide
 
-> Documentación completa de los flujos de trabajo en el repositorio quirk Skills.  
-> Los nombres de skills y código se presentan en inglés. Todo el contenido explicativo está en español.
-
----
-
-## Índice
-
-1. [Visión general](#visión-general)
-2. [Flujo estándar de características](#flujo-estándar-de-características)
-3. [Flujo de corrección de errores](#flujo-de-corrección-de-errores)
-4. [Flujo de operaciones](#flujo-de-operaciones)
-5. [Preflight de gobernanza de work-items](#preflight-de-gobernanza-de-work-items)
-6. [Enrutamiento y clarificación](#enrutamiento-y-clarificación)
-7. [Especificación y tickets](#especificación-y-tickets)
-8. [Implementación](#implementación)
-9. [Revisión y reparación](#revisión-y-reparación)
-10. [Entrega (shipping)](#entrega-shipping)
-11. [Puntos de entrada alternativos](#puntos-de-entrada-alternativos)
-12. [Resolución de conflictos de rama](#resolución-de-conflictos-de-rama)
+> Complete documentation of the workflows in the quirk Skills repository.  
+> Skill names and code are presented in English. All explanatory content is in English.
 
 ---
 
-## Visión general
+## Table of Contents
 
-El método `quirk` prescribe: **clarificar antes de construir**, **preservar contexto**, **dividir el trabajo en slices reclamables**, **revisar contra los ejes Standards y Spec por separado**, **reparar con un plan explícito**, y **hacer merge solo con evidencia limpia**.
+1. [Overview](#overview)
+2. [Standard feature flow](#standard-feature-flow)
+3. [Bug fix flow](#bug-fix-flow)
+4. [Operations flow](#operations-flow)
+5. [Work-items governance preflight](#work-items-governance-preflight)
+6. [Routing and clarification](#routing-and-clarification)
+7. [Specification and tickets](#specification-and-tickets)
+8. [Implementation](#implementation)
+9. [Review and repair](#review-and-repair)
+10. [Shipping](#shipping)
+11. [Alternative entry points](#alternative-entry-points)
+12. [Branch conflict resolution](#branch-conflict-resolution)
 
-Los flujos de trabajo están diseñados para mover el trabajo desde la intención ambigua hasta la entrega validada sin perder contexto, ampliar el alcance, ni ocultar riesgos.
+---
 
-### Principios rectores
+## Overview
 
-| Principio | Descripción |
+The `quirk` method prescribes: **clarify before building**, **preserve context**, **divide work into claimable slices**, **review against the Standards and Spec axes separately**, **repair with an explicit plan**, and **merge only with clean evidence**.
+
+The workflows are designed to move work from ambiguous intent to validated delivery without losing context, expanding scope, or hiding risks.
+
+### Guiding Principles
+
+| Principle | Description |
 |---|---|
-| **Contexto antes de acción** | Construir un context pack fresco antes de trabajo amplio. Preferir docs del repo, ADRs, estado del issue tracker y evidencia directa del código sobre la memoria. |
-| **Preguntas antes de compromisos** | Usar `grill` o `grill-with-docs` cuando el trabajo es ambiguo. Las decisiones se toman con el usuario, no se adivinan. |
-| **Artefactos sobre vibraciones** | Specs, tickets, cuerpos de PR, planes de revisión, notas de implementación, ADRs y handoffs deben ser duraderos para que otro agente los consuma después. |
-| **Slices verticales sobre dumps horizontales** | Los tickets deben ser caminos estrechos y completos a través de comportamiento, validación y entrega. |
-| **Medición antes de reparación** | `review-pr` mide Standards y Spec por separado. `plan-review-fixes` planifica. `implement-review-fixes` ejecuta. `ship-subissue` envía. |
-| **Estado de rama antes de reparación** | Si una rama de PR está en conflicto, resolver ese problema de estado de rama primero con `resolving-merge-conflicts`, luego volver a revisión y reparación. |
-| **Especialización repo-local** | Cada proyecto es dueño de su propio lenguaje de dominio, configuración del tracker, comandos y límites de riesgo. |
-| **Cerrar ante la incertidumbre** | Puntos fijos faltantes, planes obsoletos, trazabilidad de issues poco clara, bloqueadores no resueltos y validación omitida deben ser expuestos. |
+| **Context before action** | Build a fresh context pack before broad work. Prefer repo docs, ADRs, issue tracker state, and direct code evidence over memory. |
+| **Questions before commitments** | Use `grill` or `grill-with-docs` when work is ambiguous. Decisions are made with the user, not guessed. |
+| **Artifacts over vibes** | Specs, tickets, PR bodies, review plans, implementation notes, ADRs, and handoffs must be durable so another agent can consume them afterward. |
+| **Vertical slices over horizontal dumps** | Tickets should be narrow, end-to-end paths through behavior, validation, and delivery. |
+| **Measurement before repair** | `review-pr` measures Standards and Spec separately. `plan-review-fixes` plans. `implement-review-fixes` executes. `ship-subissue` ships. |
+| **Branch state before repair** | If a PR branch is in conflict, resolve that branch state issue first with `resolving-merge-conflicts`, then return to review and repair. |
+| **Repo-local specialization** | Each project owns its own domain language, tracker configuration, commands, and risk boundaries. |
+| **Close on uncertainty** | Missing fixed points, obsolete plans, unclear issue traceability, unresolved blockers, and skipped validation must be surfaced. |
 
 ---
 
-## Flujo estándar de características
+## Standard feature flow
 
-Este es el flujo canónico para trabajo de características nuevas. Sigue el método quirk desde la clarificación inicial hasta la entrega validada.
+This is the canonical flow for new feature work. It follows the quirk method from initial clarification to validated delivery.
 
-### Diagrama de flujo
+### Flowchart
 
 ```mermaid
 flowchart TD
@@ -63,7 +63,7 @@ flowchart TD
     H -->|no| J[ship-subissue]
 ```
 
-### Diagrama de secuencia
+### Sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -78,35 +78,35 @@ sequenceDiagram
     participant F as review-fix-loop
     participant M as ship-subissue
 
-    U->>A: Preguntar qué hacer a continuación
-    A->>G: Enrutar a plan sharpening
-    G->>S: Publicar spec
-    S->>T: Dividir en tickets
-    T->>I: Implementar cada ticket
-    I->>P: Abrir PR
-    P->>R: Revisar PR
-    R-->>F: Si se necesitan correcciones
-    F->>R: Re-revisar hasta estar limpio
-    R-->>M: Cuando está limpio
+    U->>A: Ask what to do next
+    A->>G: Route to plan sharpening
+    G->>S: Publish spec
+    S->>T: Split into tickets
+    T->>I: Implement each ticket
+    I->>P: Open PR
+    P->>R: Review PR
+    R-->>F: If corrections needed
+    F->>R: Re-review until clean
+    R-->>M: When clean
 ```
 
-### Pasos del flujo
+### Flow steps
 
-| Paso | Skill | Propósito | Cuándo usarlo | Qué produce | Qué sigue |
+| Step | Skill | Purpose | When to use it | What it produces | What comes next |
 |---|---|---|---|---|---|
-| 1 | `ask-to` | Enrutar al siguiente paso correcto | Cuando el enrutamiento es ambiguo o el request no es un work item reclamado | Decisión de enrutamiento | `grill-with-docs` |
-| 2 | `grill-with-docs` | Afilar planes mediante entrevista | Cuando el trabajo es ambiguo y existe codebase | Documentación actualizada + plan afilado | `to-spec` |
-| 3 | `to-spec` | Convertir conversación en spec publicada | Después de clarificación | Especificación publicada en el issue tracker | `to-tickets` |
-| 4 | `to-tickets` | Dividir plan en tickets tracer-bullet | Después de la spec | Tickets claimables y bloqueados | `implement` |
-| 5 | `implement` | Implementar trabajo desde spec o tickets | Cuando se tiene un plan claro | Código implementado + tests | `publish-open-pr` |
-| 6 | `publish-open-pr` | Abrir PR desde rama de issue | Después de implementación | Pull request abierto | `review-pr` |
-| 7 | `review-pr` | Revisar PR contra ejes Standards y Spec | Siempre después de abrir PR | Hallazgos de revisión o señal limpio | `review-fix-loop` o `ship-subissue` |
-| 8 | `review-fix-loop` | Orquestar ciclo de reparación | Cuando la revisión tiene hallazgos | Ciclo de plan-reparación-ejecución | `review-pr` |
-| 9 | `ship-subissue` | Merge de PR limpio y cierre de issue vinculado | Cuando la revisión está limpia | Merge + cierre de issue | Fin del flujo |
+| 1 | `ask-to` | Route to the next correct step | When routing is ambiguous or the request is not a claimed work item | Routing decision | `grill-with-docs` |
+| 2 | `grill-with-docs` | Sharpen plans through interview | When work is ambiguous and a codebase exists | Updated documentation + sharpened plan | `to-spec` |
+| 3 | `to-spec` | Convert conversation into a published spec | After clarification | Spec published in the issue tracker | `to-tickets` |
+| 4 | `to-tickets` | Split plan into tracer-bullet tickets | After the spec | Claimable and blocked tickets | `implement` |
+| 5 | `implement` | Implement work from spec or tickets | When a clear plan exists | Implemented code + tests | `publish-open-pr` |
+| 6 | `publish-open-pr` | Open PR from issue branch | After implementation | Opened pull request | `review-pr` |
+| 7 | `review-pr` | Review PR against Standards and Spec axes | Always after opening PR | Review findings or clean signal | `review-fix-loop` or `ship-subissue` |
+| 8 | `review-fix-loop` | Orchestrate repair cycle | When review has findings | Plan-repair-execution cycle | `review-pr` |
+| 9 | `ship-subissue` | Merge clean PR and close linked issue | When review is clean | Merge + issue closure | End of flow |
 
-### Ciclo de revisión y reparación
+### Review and repair cycle
 
-Si `review-pr` encuentra hallazgos, el flujo entra en el ciclo de reparación:
+If `review-pr` finds issues, the flow enters the repair cycle:
 
 ```mermaid
 flowchart LR
@@ -117,19 +117,19 @@ flowchart LR
     D -->|findings| B
 ```
 
-| Paso | Skill | Propósito | Qué produce |
+| Step | Skill | Purpose | What it produces |
 |---|---|---|---|
-| Planificar | `plan-review-fixes` | Convertir hallazgos de revisión en plan de remediación | Plan de correcciones publicado como comentario de PR |
-| Implementar | `implement-review-fixes` | Aplicar las correcciones planificadas | Código corregido |
-| Re-verificar | `review-pr` | Revisar PR nuevamente | Hallazgos limpios o nuevas correcciones |
+| Plan | `plan-review-fixes` | Convert review findings into a remediation plan | Correction plan published as PR comment |
+| Implement | `implement-review-fixes` | Apply the planned corrections | Fixed code |
+| Re-verify | `review-pr` | Review PR again | Clean findings or new corrections |
 
 ---
 
-## Flujo de corrección de errores
+## Bug fix flow
 
-Este flujo se enfoca en diagnosticar y corregir errores de forma iterativa, ideal para fallos difíciles de reproducir o intermitentes.
+This flow focuses on diagnosing and fixing bugs iteratively, ideal for hard-to-reproduce or intermittent failures.
 
-### Diagrama de flujo
+### Flowchart
 
 ```mermaid
 flowchart LR
@@ -140,26 +140,26 @@ flowchart LR
     E --> F[review-pr]
 ```
 
-### Pasos del flujo
+### Flow steps
 
-| Paso | Skill | Propósito | Cuándo usarlo | Qué produce | Qué sigue |
+| Step | Skill | Purpose | When to use it | What it produces | What comes next |
 |---|---|---|---|---|---|
-| 1 | `ask-to` | Enrutar al flujo de corrección | Cuando se reporta un error | Decisión de enrutamiento | `diagnosing-bugs` |
-| 2 | `diagnosing-bugs` | Bucle de diagnóstico para errores difíciles | Cuando el error es intermitente, ambiguo o difícil de reproducir | Diagnóstico con reproducción | `tdd` |
-| 3 | `tdd` | Desarrollo guiado por pruebas | Cuando se tiene un diagnóstico | Pruebas que fallan + diseño de solución | `implement` |
-| 4 | `implement` | Implementar la corrección | Cuando se tienen pruebas de fallo | Corrección implementada | `publish-open-pr` |
-| 5 | `publish-open-pr` | Abrir PR | Después de implementar | Pull request | `review-pr` |
-| 6 | `review-pr` | Revisar PR | Siempre | Hallazgos o señal limpio | `review-fix-loop` o `ship-subissue` |
+| 1 | `ask-to` | Route to the fix flow | When a bug is reported | Routing decision | `diagnosing-bugs` |
+| 2 | `diagnosing-bugs` | Diagnostic loop for hard bugs | When the bug is intermittent, ambiguous, or hard to reproduce | Diagnosis with reproduction | `tdd` |
+| 3 | `tdd` | Test-driven development | When a diagnosis exists | Failing tests + solution design | `implement` |
+| 4 | `implement` | Implement the fix | When failing tests exist | Implemented fix | `publish-open-pr` |
+| 5 | `publish-open-pr` | Open PR | After implementation | Pull request | `review-pr` |
+| 6 | `review-pr` | Review PR | Always | Findings or clean signal | `review-fix-loop` or `ship-subissue` |
 
-> **Nota**: Después de `review-pr`, si hay hallazgos, usar `review-fix-loop` antes de `ship-subissue`.
+> **Note**: After `review-pr`, if there are findings, use `review-fix-loop` before `ship-subissue`.
 
 ---
 
-## Flujo de operaciones
+## Operations flow
 
-Este flujo cubre las actividades de release, deployment y monitoreo. Es un flujo continuo en lugar de un flujo con inicio y fin definidos.
+This flow covers release, deployment, and monitoring activities. It is a continuous flow rather than one with defined start and end points.
 
-### Diagrama de flujo
+### Flowchart
 
 ```mermaid
 flowchart LR
@@ -169,214 +169,214 @@ flowchart LR
     D --> C
 ```
 
-### Pasos del flujo
+### Flow steps
 
-| Paso | Skill | Propósito | Cuándo usarlo | Qué produce |
+| Step | Skill | Purpose | When to use it | What it produces |
 |---|---|---|---|---|
-| 1 | `release-management` | Planificar el tren de releases y handoff de CI | Antes de cada release | Plan de release, gates de deployment |
-| 2 | `deployment` | Definir cómo se construye, libera y revierte el proyecto | Durante setup o cambios de infraestructura | Seam de deployment operativa |
-| 3 | `observability` | Definir logs, métricas, traces y alertas | Durante diseño de sistema | SLIs, SLOs, dashboards, reglas de alerta |
-| 4 | `monitoring-alerting` | Monitorear sistema en producción | Continuamente | Alertas, runbooks, dashboards |
+| 1 | `release-management` | Plan the release train and CI handoff | Before each release | Release plan, deployment gates |
+| 2 | `deployment` | Define how the project is built, released, and rolled back | During setup or infrastructure changes | Operational deployment seam |
+| 3 | `observability` | Define logs, metrics, traces, and alerts | During system design | SLIs, SLOs, dashboards, alert rules |
+| 4 | `monitoring-alerting` | Monitor system in production | Continuously | Alerts, runbooks, dashboards |
 
-> **Nota**: Este flujo es cíclico. `observability` alimenta `monitoring-alerting`, que a su vez puede detectar la necesidad de un nuevo `deployment` o `release-management`.
-
----
-
-## Preflight de gobernanza de work-items
-
-Antes de cualquier flujo de work-item o revisión, `work-item-router` actúa como el preflight de gobernanza.
-
-### ¿Qué es `work-item-router`?
-
-`work-item-router` fuerza la lectura del índice de gobernanza antes de rutar specs, tickets, project boards o flujos de publicación.
-
-### Propósito
-
-- Verificar que el tracker de issues y la propiedad hayan sido configurados correctamente
-- Leer el índice de governance (`docs/agents/index.md`) antes de cualquier flujo de work-item
-- Asegurar que las etiquetas de triage, formato de work-item y configuración del tracker estén actualizados
-
-### Cuándo usarlo
-
-- Antes de cualquier flujo de work-item (`to-spec`, `to-tickets`, `review-pr`, etc.)
-- Cuando la gobernanza del tracker o la propiedad puedan haber cambiado
-- Al inicio de una nueva sesión de trabajo
-
-### Qué produce
-
-- Lectura confirmada del índice de governance
-- Validación de configuración del tracker
-- Contexto fresco para el siguiente skill
-
-### Qué sigue
-
-Después de `work-item-router`, el flujo continúa con `ask-to` para enrutamiento ambiguo o directamente con el skill específico del flujo.
+> **Note**: This flow is cyclical. `observability` feeds `monitoring-alerting`, which in turn can detect the need for a new `deployment` or `release-management`.
 
 ---
 
-## Enrutamiento y clarificación
+## Work-items governance preflight
+
+Before any work-item flow or review, `work-item-router` acts as the governance preflight.
+
+### What is `work-item-router`?
+
+`work-item-router` forces reading the governance index before routing specs, tickets, project boards, or publication flows.
+
+### Purpose
+
+- Verify that the issue tracker and ownership have been configured correctly
+- Read the governance index (`docs/agents/index.md`) before any work-item flow
+- Ensure that triage labels, work-item format, and tracker configuration are up to date
+
+### When to use it
+
+- Before any work-item flow (`to-spec`, `to-tickets`, `review-pr`, etc.)
+- When tracker governance or ownership may have changed
+- At the start of a new work session
+
+### What it produces
+
+- Confirmed reading of the governance index
+- Tracker configuration validation
+- Fresh context for the next skill
+
+### What comes next
+
+After `work-item-router`, the flow continues with `ask-to` for ambiguous routing or directly with the flow-specific skill.
+
+---
+
+## Routing and clarification
 
 ### `ask-to`
 
-**Propósito**: Enrutar al siguiente paso correcto cuando el enrutamiento es ambiguo o el request no es un work item reclamado.
+**Purpose**: Route to the next correct step when routing is ambiguous or the request is not a claimed work item.
 
-**Cuándo usarlo**:
-- Cuando el usuario pregunta "¿qué hago ahora?"
-- Cuando el request no se ajusta a un flujo de work-item conocido
-- Después de `work-item-router` cuando el siguiente paso no está claro
+**When to use it**:
+- When the user asks "what do I do now?"
+- When the request does not fit a known work-item flow
+- After `work-item-router` when the next step is not clear
 
-**Qué produce**: Decisión de enrutamiento hacia el skill apropiado.
+**What it produces**: Routing decision to the appropriate skill.
 
-**Qué sigue**: El skill enrutado (típicamente `grill-with-docs` para trabajo de características).
+**What comes next**: The routed skill (typically `grill-with-docs` for feature work).
 
 ### `grill-with-docs`
 
-**Propósito**: Afilar planes mediante entrevista y actualizar documentación durable cuando existe una codebase.
+**Purpose**: Sharpen plans through interview and update durable documentation when a codebase exists.
 
-**Cuándo usarlo**:
-- Cuando el trabajo es ambiguo y necesita aclaración
-- Cuando existe codebase y se deben actualizar docs duraderos
-- Antes de crear una spec o plan
+**When to use it**:
+- When work is ambiguous and needs clarification
+- When a codebase exists and durable docs must be updated
+- Before creating a spec or plan
 
-**Qué produce**:
-- Documentación actualizada (ADRs, docs de dominio)
-- Plan afilado con decisiones explícitas
-- Contexto preservado para el siguiente paso
+**What it produces**:
+- Updated documentation (ADRs, domain docs)
+- Sharpened plan with explicit decisions
+- Preserved context for the next step
 
-**Qué sigue**: `to-spec` para convertir el plan afilado en una especificación publicada.
+**What comes next**: `to-spec` to convert the sharpened plan into a published specification.
 
-> **Nota**: `grill-with-docs` es la versión orientada a codebase de `grill`. Usa `grill` cuando no hay codebase existente o cuando se quiere un enfoque más ligero.
+> **Note**: `grill-with-docs` is the codebase-oriented version of `grill`. Use `grill` when there is no existing codebase or when a lighter approach is desired.
 
 ---
 
-## Especificación y tickets
+## Specification and tickets
 
 ### `to-spec`
 
-**Propósito**: Convertir la conversación actual en una especificación publicada en el issue tracker.
+**Purpose**: Convert the current conversation into a specification published in the issue tracker.
 
-**Cuándo usarlo**:
-- Después de `grill-with-docs` cuando el plan está afilado
-- Cuando se necesita una especificación durable antes de dividir el trabajo
+**When to use it**:
+- After `grill-with-docs` when the plan is sharpened
+- When a durable specification is needed before splitting the work
 
-**Qué produce**: Especificación publicada en el issue tracker con:
-- Contexto y objetivo
-- Alcance explícito (dentro y fuera)
-- Criterios de aceptación
-- Huellas de handoff para el siguiente consumidor
+**What it produces**: Specification published in the issue tracker with:
+- Context and objective
+- Explicit scope (in and out)
+- Acceptance criteria
+- Handoff traces for the next consumer
 
-**Qué sigue**: `to-tickets` para dividir la especificación en tickets trazables.
+**What comes next**: `to-tickets` to split the specification into traceable tickets.
 
 ### `to-tickets`
 
-**Propósito**: Dividir un plan, spec o conversación en un conjunto de tickets tracer-bullet, cada uno declarando sus bordes bloqueantes.
+**Purpose**: Split a plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges.
 
-**Cuándo usarlo**:
-- Después de `to-spec` cuando se tiene una especificación
-- Cuando se necesita dividir trabajo en slices reclamables
+**When to use it**:
+- After `to-spec` when a specification exists
+- When work needs to be split into claimable slices
 
-**Qué produce**: Tickets tracer-bullet con:
-- Alcance narrow y end-to-end
-- Dependencias explícitas
-- Criterios de "hecho"
-- Estados bloqueado/desbloqueado
+**What it produces**: Tracer-bullet tickets with:
+- Narrow and end-to-end scope
+- Explicit dependencies
+- "Done" criteria
+- Blocked/unblocked states
 
-**Qué sigue**: `implement` para implementar cada ticket de forma individual.
+**What comes next**: `implement` to implement each ticket individually.
 
 ---
 
-## Implementación
+## Implementation
 
 ### `implement`
 
-**Propósito**: Implementar trabajo desde una spec o conjunto de tickets.
+**Purpose**: Implement work from a spec or set of tickets.
 
-**Cuándo usarlo**:
-- Cuando se tiene un plan claro (spec o tickets)
-- Para cada ticket individual del flujo
+**When to use it**:
+- When a clear plan exists (spec or tickets)
+- For each individual ticket in the flow
 
-**Qué produce**:
-- Código implementado
-- Tests asociados
-- Validación local
+**What it produces**:
+- Implemented code
+- Associated tests
+- Local validation
 
-**Qué sigue**: `publish-open-pr` para abrir un pull request.
+**What comes next**: `publish-open-pr` to open a pull request.
 
 ### `publish-open-pr`
 
-**Propósito**: Publicar un pull request desde una rama de issue ya preparada.
+**Purpose**: Publish a pull request from an already-prepared issue branch.
 
-**Cuándo usarlo**:
-- Después de `implement` cuando el trabajo está listo para revisión
-- Cuando se tiene una rama de issue limpia
+**When to use it**:
+- After `implement` when work is ready for review
+- When an issue branch is clean
 
-**Qué produce**: Pull request abierto con:
-- Descripción del cambio
-- Evidencia de validación
-- Referencias a issues/tickets vinculados
+**What it produces**: Opened pull request with:
+- Change description
+- Validation evidence
+- References to linked issues/tickets
 
-**Qué sigue**: `review-pr` para revisar el PR.
+**What comes next**: `review-pr` to review the PR.
 
 ---
 
-## Revisión y reparación
+## Review and repair
 
 ### `review-pr`
 
-**Propósito**: Revisar cambios desde un punto fijo contra dos ejes separados: Standards y Spec.
+**Purpose**: Review changes since a fixed point against two separate axes: Standards and Spec.
 
-**Cuándo usarlo**:
-- Siempre después de `publish-open-pr`
-- Después de `implement-review-fixes` en el ciclo de reparación
+**When to use it**:
+- Always after `publish-open-pr`
+- After `implement-review-fixes` in the repair cycle
 
-**Qué produce**: Hallazgos de revisión clasificados en:
-- **Standards**: Convenciones de código, estilo, seguridad, performance
-- **Spec**: Cumplimiento de la especificación, criterios de aceptación
+**What it produces**: Review findings classified as:
+- **Standards**: Code conventions, style, security, performance
+- **Spec**: Compliance with specification, acceptance criteria
 
-**Qué sigue**:
-- Si hay hallazgos → `review-fix-loop`
-- Si está limpio → `ship-subissue`
+**What comes next**:
+- If there are findings → `review-fix-loop`
+- If clean → `ship-subissue`
 
 ### `plan-review-fixes`
 
-**Propósito**: Convertir los hallazgos de `review-pr` en un plan de remediación concreto y publicarlo como comentario de PR.
+**Purpose**: Convert `review-pr` findings into a concrete remediation plan and publish it as a PR comment.
 
-**Cuándo usarlo**:
-- Cuando `review-pr` encuentra hallazgos
-- Dentro del ciclo `review-fix-loop`
+**When to use it**:
+- When `review-pr` finds findings
+- Within the `review-fix-loop` cycle
 
-**Qué produce**: Plan de correcciones publicado como comentario de PR con:
-- Lista de hallazgos
-- Correcciones planificadas
-- Esfuerzo estimado
+**What it produces**: Correction plan published as PR comment with:
+- Findings list
+- Planned corrections
+- Estimated effort
 
-**Qué sigue**: `implement-review-fixes` para ejecutar el plan.
+**What comes next**: `implement-review-fixes` to execute the plan.
 
 ### `implement-review-fixes`
 
-**Propósito**: Aplicar las correcciones planificadas por `plan-review-fixes`.
+**Purpose**: Apply the corrections planned by `plan-review-fixes`.
 
-**Cuándo usarlo**:
-- Después de `plan-review-fixes`
-- Dentro del ciclo `review-fix-loop`
+**When to use it**:
+- After `plan-review-fixes`
+- Within the `review-fix-loop` cycle
 
-**Qué produce**: Código corregido según el plan.
+**What it produces**: Code corrected according to the plan.
 
-**Qué sigue**: `review-pr` para volver a revisar el PR.
+**What comes next**: `review-pr` to re-review the PR.
 
 ### `review-fix-loop`
 
-**Propósito**: Orquestar el ciclo de reparación del PR hasta que esté limpio o bloqueado.
+**Purpose**: Orchestrate the PR repair cycle until it is clean or blocked.
 
-**Cuándo usarlo**:
-- Cuando `review-pr` encuentra hallazgos
-- Coordina `plan-review-fixes` y `implement-review-fixes`
+**When to use it**:
+- When `review-pr` finds findings
+- Coordinates `plan-review-fixes` and `implement-review-fixes`
 
-**Qué produce**: Ciclo de plan-reparación-ejecución-revisión hasta:
-- PR limpio → `ship-subissue`
-- Bloqueo irresoluble → detener con evidencia
+**What it produces**: Plan-repair-execution-review cycle until:
+- Clean PR → `ship-subissue`
+- Unresolvable blocker → stop with evidence
 
-**Diagrama del ciclo**:
+**Cycle diagram**:
 
 ```mermaid
 flowchart LR
@@ -388,92 +388,92 @@ flowchart LR
 
 ---
 
-## Entrega (shipping)
+## Shipping
 
 ### `ship-subissue`
 
-**Propósito**: Merge de PR limpio, marcar como completado y cerrar el issue vinculado — con disciplina de release.
+**Purpose**: Merge clean PR, mark as completed, and close the linked issue — with release discipline.
 
-**Cuándo usarlo**:
-- Solo después de `review-pr` limpio
-- Solo cuando la validación es conocida y verde
+**When to use it**:
+- Only after clean `review-pr`
+- Only when validation is known and green
 
-**Qué produce**:
-- Merge del PR
-- Cierre del issue vinculado
-- Actualización del tracker de project
-- Notas de release si aplica
+**What it produces**:
+- PR merge
+- Linked issue closure
+- Project tracker update
+- Release notes if applicable
 
-**Qué sigue**: Fin del flujo, o nuevo flujo para el siguiente work item.
+**What comes next**: End of flow, or new flow for the next work item.
 
-> **Importante**: `ship-subissue` es el único skill que puede mergear y cerrar issues. No se debe saltar la revisión.
+> **Important**: `ship-subissue` is the only skill that can merge and close issues. Review must not be skipped.
 
 ---
 
-## Puntos de entrada alternativos
+## Alternative entry points
 
-Además del flujo estándar de características, existen puntos de entrada alternativos para situaciones específicas:
+In addition to the standard feature flow, there are alternative entry points for specific situations:
 
-| Skill | Cuándo usarlo | Propósito |
+| Skill | When to use it | Purpose |
 |---|---|---|
-| `project-development` | La forma del proyecto o stack no está clara | Evaluar forma del proyecto, ajuste de agente y punto de partida arquitectónico |
-| `project-viability` | Se necesita una evaluación estructurada de salud, arquitectura y escalabilidad | Analizar codebase contra `CONTEXT.md` y ADRs antes de comprometer más trabajo |
-| `wayfinder` | El esfuerzo es demasiado grande para una sesión | Planificar chunk grande de trabajo como mapa de decision tickets en el issue tracker |
-| `triage` | Issues o PRs externos necesitan clasificación | Mover issues y PRs externos a través de state machine de roles de triage |
-| `diagnosing-bugs` | Un fallo necesita un bucle de reproducción ajustado | Diagnosis loop para errores difíciles y regresiones de performance |
-| `nextjs` | Next.js app surface necesita restricciones más claras | Shape Next.js projects around routes, server/client seams, data flow |
-| `react` | React component structure necesita restricciones más claras | Diseñar estructura de componentes React y seams de estado |
-| `postgres` | PostgreSQL schema necesita restricciones más claras | Shape PostgreSQL schema and query decisions |
-| `auth` | Auth boundary necesita restricciones más claras | Diseñar authentication/authorization como seam explícita |
-| `deployment` | Deployment necesita restricciones más claras | Definir cómo se construye, libera y revierte el proyecto |
-| `monitoring-alerting` | Monitoring necesita restricciones más claras | Monitoreo en producción con alertas y runbooks |
+| `project-development` | The project shape or stack is unclear | Evaluate project shape, agent fit, and architectural starting point |
+| `project-viability` | A structured assessment of health, architecture, and scalability is needed | Analyze codebase against `CONTEXT.md` and ADRs before committing more work |
+| `wayfinder` | The effort is too large for one session | Plan large chunk of work as a map of decision tickets on the issue tracker |
+| `triage` | External issues or PRs need classification | Move external issues and PRs through a state machine of triage roles |
+| `diagnosing-bugs` | A failure needs a tight reproduction loop | Diagnosis loop for hard bugs and performance regressions |
+| `nextjs` | Next.js app surface needs clearer seams | Shape Next.js projects around routes, server/client seams, data flow |
+| `react` | React component structure needs clearer seams | Design React component structure and state seams |
+| `postgres` | PostgreSQL schema needs clearer seams | Shape PostgreSQL schema and query decisions |
+| `auth` | Auth boundary needs clearer seams | Design authentication/authorization as an explicit seam |
+| `deployment` | Deployment needs clearer seams | Define how the project is built, released, and rolled back |
+| `monitoring-alerting` | Monitoring needs clearer seams | Production monitoring with alerts and runbooks |
 
-### Diagrama de puntos de entrada
+### Entry points diagram
 
 ```mermaid
 flowchart TD
-    A[ask-to] --> B{¿Qué tipo de trabajo?}
-    B -->|Característica estándar| C[grill-with-docs]
-    B -->|Proyecto nuevo| D[project-development]
-    B -->|Viabilidad| E[project-viability]
-    B -->|Esfuerzo grande| F[wayfinder]
-    B -->|Issues/PRs externos| G[triage]
-    B -->|Error difícil| H[diagnosing-bugs]
-    B -->|Stack específico| I[nextjs/react/postgres/auth/deployment]
+    A[ask-to] --> B{What type of work?}
+    B -->|Standard feature| C[grill-with-docs]
+    B -->|New project| D[project-development]
+    B -->|Viability| E[project-viability]
+    B -->|Large effort| F[wayfinder]
+    B -->|External issues/PRs| G[triage]
+    B -->|Hard bug| H[diagnosing-bugs]
+    B -->|Specific stack| I[nextjs/react/postgres/auth/deployment]
 ```
 
 ---
 
-## Resolución de conflictos de rama
+## Branch conflict resolution
 
 ### `resolving-merge-conflicts`
 
-**Propósito**: Resolver estado de rama bloqueado o conflictivo — conflictos de merge/rebase en progreso, correcciones de rama de PR, u otros bloqueadores de estado de rama que necesitan resolución deliberada.
+**Purpose**: Resolve blocked or conflicting branch state — in-progress merge/rebase conflicts, PR branch corrections, or other branch-state blockers that need deliberate resolution.
 
-**Cuándo usarlo**:
-- Cuando una rama de PR está en conflicto durante revisión o reparación
-- Cuando el merge/rebase está bloqueado
-- Cuando se necesita resolver conflictos antes de continuar con revisión o envío
+**When to use it**:
+- When a PR branch is in conflict during review or repair
+- When merge/rebase is blocked
+- When conflicts need to be resolved before continuing review or shipping
 
-**Qué produce**:
-- Estado de rama resuelto
-- Conflicto de merge/rebase solucionado
-- Rama lista para continuar con revisión o envío
+**What it produces**:
+- Resolved branch state
+- Solved merge/rebase conflict
+- Branch ready to continue with review or shipping
 
-**Qué sigue**:
-- Volver a `review-pr` para continuar la revisión
-- Luego `review-fix-loop` si hay hallazgos
-- Finalmente `ship-subissue` cuando esté limpio
+**What comes next**:
+- Return to `review-pr` to continue review
+- Then `review-fix-loop` if there are findings
+- Finally `ship-subissue` when clean
 
-### Regla de estado de rama
+### Branch state rule
 
-> **Regla crítica**: Si una rama de PR está en conflicto mientras la revisión o reparación está en progreso, la resolución de estado de rama pertenece a `resolving-merge-conflicts` antes de que la revisión o el envío continúen.
+> **Critical rule**: If a PR branch is in conflict while review or repair is in progress, branch state resolution belongs to `resolving-merge-conflicts` before review or shipping continues.
 
-### Diagrama de flujo con conflicto
+### Conflict flowchart
 
 ```mermaid
 flowchart TD
-    A[review-pr] --> B{¿Conflicto?}
+    A[review-pr] --> B{Conflict?}
     B -->|yes| C[resolving-merge-conflicts]
     C --> A
     B -->|no| D{findings?}
@@ -484,38 +484,38 @@ flowchart TD
 
 ---
 
-## Tabla de referencia rápida
+## Quick reference table
 
-| Flujo | Entrada | Salida |
+| Flow | Input | Output |
 |---|---|---|
-| **Estándar** | `ask-to` → `grill-with-docs` → `to-spec` → `to-tickets` → `implement` → `publish-open-pr` → `review-pr` → `ship-subissue` | Feature merged y entregada |
-| **Bug fix** | `ask-to` → `diagnosing-bugs` → `tdd` → `implement` → `publish-open-pr` → `review-pr` → `ship-subissue` | Bug corregido y entregado |
-| **Operaciones** | `release-management` → `deployment` → `observability` → `monitoring-alerting` | Sistema operativo y monitoreado |
-| **Reparación** | `review-pr` → `plan-review-fixes` → `implement-review-fixes` → `review-pr` | PR limpio para envío |
-| **Conflicto** | Cualquier flujo → `resolving-merge-conflicts` → continuar flujo | Rama resuelta |
+| **Standard** | `ask-to` → `grill-with-docs` → `to-spec` → `to-tickets` → `implement` → `publish-open-pr` → `review-pr` → `ship-subissue` | Feature merged and delivered |
+| **Bug fix** | `ask-to` → `diagnosing-bugs` → `tdd` → `implement` → `publish-open-pr` → `review-pr` → `ship-subissue` | Bug fixed and delivered |
+| **Operations** | `release-management` → `deployment` → `observability` → `monitoring-alerting` | System operational and monitored |
+| **Repair** | `review-pr` → `plan-review-fixes` → `implement-review-fixes` → `review-pr` | Clean PR for shipping |
+| **Conflict** | Any flow → `resolving-merge-conflicts` → continue flow | Branch resolved |
 
 ---
 
-## Calidad bar
+## Quality bar
 
-Un artefacto quirk es aceptable cuando responde:
+A quirk artifact is acceptable when it answers:
 
-| Pregunta | Por qué importa |
+| Question | Why it matters |
 |---|---|
-| ¿Cuál es la fuente de verdad? | Previene drift y duplicación |
-| ¿Qué está en scope? | Mantiene slices narrow y reclamables |
-| ¿Qué está explícitamente fuera de scope? | Expone riesgo temprano |
-| ¿Quién o qué consume este artefacto después? | Hace los handoffs duraderos |
-| ¿Qué evidencia prueba que está hecho? | Permite revisión limpia y envío |
-| ¿Qué riesgo permanece? | Preserva incertidumbre para el próximo paso |
+| What is the source of truth? | Prevents drift and duplication |
+| What is in scope? | Keeps slices narrow and claimable |
+| What is explicitly out of scope? | Surfaces risk early |
+| Who or what consumes this artifact afterward? | Makes handoffs durable |
+| What evidence proves it is done? | Enables clean review and shipping |
+| What risk remains? | Preserves uncertainty for the next step |
 
-Si un artefacto no puede responder estas preguntas, mejorar el artefacto antes de enrutarlo downstream.
+If an artifact cannot answer these questions, improve the artifact before routing it downstream.
 
 ---
 
-## Navegación
+## Navigation
 
-- [Volver al índice de documentación](../README.md)
+- [Back to documentation index](../README.md)
 - [quirk Method](quirk-method.md)
 - [Skills Map](../agents/skills-map.md)
 - [Agent Skills Index](../agents/index.md)

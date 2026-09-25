@@ -1,14 +1,14 @@
-# Distribución de quirk Skills
+# Distribution of quirk Skills
 
-> Documento de referencia para los mecanismos de distribución del bundle `quirk Skills`. Incluye la CLI NPX, el registry, el marketplace, el MCP server, el proceso de sync y el sistema de plugins.
+> Reference document for the distribution mechanisms of the quirk Skills bundle. Includes the NPX CLI, the registry, the marketplace, the MCP server, the sync process, and the plugin system.
 
 ```text
-[ DIST ] DISTRIBUCIÓN
+[ DIST ] DISTRIBUTION
 ```
 
-## 1. Visión general
+## 1. Overview
 
-`quirk Skills` se distribuye a través de múltiples canales diseñados para diferentes consumidores: humanos vía CLI, IDEs vía plugins, agentes de IA vía MCP y discovery sites, y repositorios destino vía sync.
+quirk Skills is distributed through multiple channels designed for different consumers: humans via CLI, IDEs via plugins, AI agents via MCP and discovery sites, and destination repositories via sync.
 
 ```mermaid
 flowchart TD
@@ -18,210 +18,210 @@ flowchart TD
     A --> E[llms.txt]
     A --> F[plugins/]
     A --> G[mcp-skills-server.mjs]
-    G --> H[Agentes externos]
-    B --> I[Desarrolladores]
+    G --> H[External agents]
+    B --> I[Developers]
     C --> J[Claude Code]
-    F --> K[Namespaces por dominio]
+    F --> K[Namespaces by domain]
 ```
 
-### Capas de distribución
+### Distribution layers
 
-| Capa | Componente | Consumidor |
+| Layer | Component | Consumer |
 |---|---|---|
-| **CLI** | `bin/skills-quirk.js` | Desarrolladores humanos |
-| **Registry** | `registry.yaml` | Source-of-truth del bundle |
-| **Marketplace** | `.claude-plugin/marketplace.json` | Claude Code |
-| **Catálogo** | `CATALOG.md` | Lectura humana |
-| **Agent discovery** | `llms.txt` | Agentes de IA |
-| **Plugins** | `plugins/*/.claude-plugin/plugin.json` | IDEs por namespace |
-| **MCP** | `mcp-skills-server.mjs` | Agentes externos via MCP |
+| **CLI** | bin/skills-quirk.js | Human developers |
+| **Registry** | registry.yaml | Source-of-truth of the bundle |
+| **Marketplace** | .claude-plugin/marketplace.json | Claude Code |
+| **Catalog** | CATALOG.md | Human-readable |
+| **Agent discovery** | llms.txt | AI agents |
+| **Plugins** | plugins/*/.claude-plugin/plugin.json | IDEs by namespace |
+| **MCP** | mcp-skills-server.mjs | External agents via MCP |
 
 ---
 
 ## 2. NPX CLI
 
-La CLI `skills-quirk` es el punto de entrada principal para interactuar con el bundle desde la línea de comandos. Se distribuye como paquete NPM bajo el nombre `@quirk/skills` y se invoca vía `npx skills-quirk`.
+The skills-quirk CLI is the main entry point for interacting with the bundle from the command line. It is distributed as an NPM package under the name @quirk/skills and is invoked via npx skills-quirk.
 
-### Comandos disponibles
+### Available commands
 
-| Comando | Script subyacente | Descripción |
+| Command | Underlying script | Description |
 |---|---|---|
-| `list` | `skill-lab.mjs list` | Lista todas las skills del bundle |
-| `search <query>` | `skill-lab.mjs search` | Busca skills por nombre, descripción o capability |
-| `validate` | `validate-skills.mjs` | Valida estructura y lockfile |
-| `audit` | `audit-semantics.mjs` | Audita semántica y naming conventions |
-| `score <skill>` | `quality-scorer.mjs` | Calcula puntuación 0-100 con grade A-F |
-| `security <skill>` | `security-scanner.mjs` | Escanea riesgos de seguridad |
-| `graph` | `dependency-graph.mjs` | Genera grafo de dependencias |
-| `test` | `evaluate-fixtures.mjs` | Ejecuta fixtures behavioral, regression y security |
-| `mcp` | `mcp-skills-server.mjs` | Inicia el MCP server |
-| `evolve <skill>` | `skill-evolver.mjs` | Evolución gateada por evidencia |
-| `audit-trail` | `audit-trail.mjs` | Consulta el audit trail |
-| `metrics` | `skill-lab.mjs metrics` | Genera métricas del bundle |
-| `sync [--write]` | `sync-registry.mjs` | Sincroniza registry a artefactos |
-| `catalog [--write]` | `generate-site-data.mjs` | Genera `site/src/skills.json` |
-| `install` | `install-quirk-skills.sh` | Instala el bundle en un repo destino |
+| list | skill-lab.mjs list | Lists all skills in the bundle |
+| search <query> | skill-lab.mjs search | Searches skills by name, description, or capability |
+| validate | validate-skills.mjs | Validates structure and lockfile |
+| audit | audit-semantics.mjs | Audits semantics and naming conventions |
+| score <skill> | quality-scorer.mjs | Calculates score 0-100 with grade A-F |
+| security <skill> | security-scanner.mjs | Scans security risks |
+| graph | dependency-graph.mjs | Generates dependency graph |
+| test | evaluate-fixtures.mjs | Runs behavioral, regression, and security fixtures |
+| mcp | mcp-skills-server.mjs | Starts the MCP server |
+| evolve <skill> | skill-evolver.mjs | Evidence-gated evolution |
+| audit-trail | audit-trail.mjs | Queries the audit trail |
+| metrics | skill-lab.mjs metrics | Generates bundle metrics |
+| sync [--write] | sync-registry.mjs | Synchronizes registry to artifacts |
+| catalog [--write] | generate-site-data.mjs | Generates site/src/skills.json |
+| install | install-quirk-skills.sh | Installs the bundle in a destination repo |
 
-### Uso de la CLI
+### CLI usage
 
 ```bash
-# Mostrar ayuda
+# Show help
 npx skills-quirk help
 
-# Listar skills
+# List skills
 npx skills-quirk list
 
-# Buscar skills
+# Search skills
 npx skills-quirk search "react testing"
 
-# Puntuar una skill
+# Score a skill
 npx skills-quirk score skill-creator
 
-# Escanear seguridad
+# Security scan
 npx skills-quirk security implement
 
-# Sincronizar registry (dry-run)
+# Sync registry (dry-run)
 npx skills-quirk sync
 
-# Sincronizar registry (aplicar cambios)
+# Sync registry (apply changes)
 npx skills-quirk sync --write
 
-# Iniciar MCP server en modo stdio
+# Start MCP server in stdio mode
 npx skills-quirk mcp --stdio
 
-# Iniciar MCP server en modo HTTP
+# Start MCP server in HTTP mode
 npx skills-quirk mcp --port 3000
 ```
 
-### Implementación
+### Implementation
 
-`bin/skills-quirk.js` es un wrapper Node.js que parsea argumentos, resuelve el comando a un script de `.agents/skills/platform/` o `scripts/`, y lo ejecuta heredando stdio.
+bin/skills-quirk.js is a Node.js wrapper that parses arguments, resolves the command to a script in .agents/skills/platform/ or scripts/, and executes it inheriting stdio.
 
 ```javascript
-// Ejemplo de resolución de comandos
+// Command resolution example
 const scripts = {
-  'list': '.agents/skills/platform/skill-lab.mjs list',
-  'search': '.agents/skills/platform/skill-lab.mjs search',
-  'score': '.agents/skills/platform/quality-scorer.mjs',
-  'security': '.agents/skills/platform/security-scanner.mjs',
-  'sync': 'scripts/sync-registry.mjs',
-  'mcp': '.agents/skills/platform/mcp-server/mcp-skills-server.mjs',
+  list: .agents/skills/platform/skill-lab.mjs list,
+  search: .agents/skills/platform/skill-lab.mjs search,
+  score: .agents/skills/platform/quality-scorer.mjs,
+  security: .agents/skills/platform/security-scanner.mjs,
+  sync: scripts/sync-registry.mjs,
+  mcp: .agents/skills/platform/mcp-server/mcp-skills-server.mjs,
   // ...
 };
 ```
 
 ---
 
-## 3. Registry y marketplace
+## 3. Registry and marketplace
 
-El registry es la capa de distribución que genera y mantiene los artefactos de descubrimiento desde una única fuente de verdad.
+The registry is the distribution layer that generates and maintains discovery artifacts from a single source of truth.
 
 ### 3.1 registry.yaml — Source of truth
 
-`registry.yaml` es el archivo canónico que define los metadatos del bundle. Incluye:
+registry.yaml is the canonical file that defines the bundle metadata. It includes:
 
-- **Identidad**: `name`, `displayName`, `description`, `version`, `bundleVersion`, `author`, `repository`, `license`
-- **Estructura**: `skillsDir`, `installCommand`, `pluginName`
-- **Categorías**: lista de categorías de skills
-- **Compatibilidad**: `supportsAgents`, `agents_compatible`, `standards`
-- **Configuración de calidad**: `quality.scoringEnabled`, `minScore`, `tiers`, `securityScanEnabled`
-- **Distribución**: `distribution.npmPackage`, `distribution.npxCommand`, `distribution.marketplaces`
-- **Lifecycle**: `lifecycle.channels` (`stable`, `beta`, `canary`), `lifecycle.defaultChannel`, `lifecycle.evidenceGatedUpdates`
+- **Identity**: name, displayName, description, version, bundleVersion, author, repository, license
+- **Structure**: skillsDir, installCommand, pluginName
+- **Categories**: list of skill categories
+- **Compatibility**: supportsAgents, agents_compatible, standards
+- **Quality configuration**: quality.scoringEnabled, minScore, tiers, securityScanEnabled
+- **Distribution**: distribution.npmPackage, distribution.npxCommand, distribution.marketplaces
+- **Lifecycle**: lifecycle.channels (stable, beta, canary), lifecycle.defaultChannel, lifecycle.evidenceGatedUpdates
 
 ```yaml
 {
-  "$schema": "./schema/registry.schema.json",
-  "name": "quirk-skills",
-  "displayName": "Quirk Skills",
-  "description": "A portable, validated skills bundle...",
-  "version": "1.0.0",
-  "bundleVersion": "1.0.0",
-  "author": "quantumquirkxyz",
-  "repository": "https://github.com/quantumquirkxyz/skills-quirk",
-  "license": "MIT",
-  "skillsDir": ".agents/skills",
-  "installCommand": "bash scripts/setup-quirk-skills.sh .",
-  "pluginName": "quirk-skills",
-  "categories": ["accessibility", "ai", "backend", ...],
-  "supportsAgents": ["claude-code", "codex", "cursor", "openai", "gemini"],
-  "agents_compatible": ["claude-code", "codex", "opencode", "gemini", "openhands", "warp"],
-  "standards": ["quirk", "agentskills.io"],
-  "session_memory": ".agents/skills/session/",
-  "mcp_support": true,
-  "quality": {
-    "scoringEnabled": true,
-    "minScore": 60,
-    "tiers": ["BASIC", "STANDARD", "POWERFUL"],
-    "securityScanEnabled": true,
-    "mutationTesting": false
+  $schema: ./schema/registry.schema.json,
+  name: quirk-skills,
+  displayName: Quirk Skills,
+  description: A portable, validated skills bundle...,
+  version: 1.0.0,
+  bundleVersion: 1.0.0,
+  author: quantumquirkxyz,
+  repository: https://github.com/quantumquirkxyz/skills-quirk,
+  license: MIT,
+  skillsDir: .agents/skills,
+  installCommand: bash scripts/setup-quirk-skills.sh .,
+  pluginName: quirk-skills,
+  categories: [accessibility, ai, backend, ...],
+  supportsAgents: [claude-code, codex, cursor, openai, gemini],
+  agents_compatible: [claude-code, codex, opencode, gemini, openhands, warp],
+  standards: [quirk, agentskills.io],
+  session_memory: .agents/skills/session/,
+  mcp_support: true,
+  quality: {
+    scoringEnabled: true,
+    minScore: 60,
+    tiers: [BASIC, STANDARD, POWERFUL],
+    securityScanEnabled: true,
+    mutationTesting: false
   },
-  "distribution": {
-    "npmPackage": "@quirk/skills",
-    "npxCommand": "npx skills-quirk",
-    "marketplaces": {
-      "claudeCode": true,
-      "opencode": true,
-      "codex": true
+  distribution: {
+    npmPackage: @quirk/skills,
+    npxCommand: npx skills-quirk,
+    marketplaces: {
+      claudeCode: true,
+      opencode: true,
+      codex: true
     }
   },
-  "lifecycle": {
-    "channels": ["stable", "beta", "canary"],
-    "defaultChannel": "stable",
-    "evidenceGatedUpdates": true
+  lifecycle: {
+    channels: [stable, beta, canary],
+    defaultChannel: stable,
+    evidenceGatedUpdates: true
   }
 }
 ```
 
-El archivo es validado contra `schema/registry.schema.json` antes de cada sync.
+The file is validated against schema/registry.schema.json before each sync.
 
 ### 3.2 .claude-plugin/marketplace.json — Claude Code marketplace manifest
 
-`marketplace.json` es generado automáticamente por `scripts/sync-registry.mjs`. Es el manifiesto que Claude Code usa para descubrir e instalar el bundle como plugin.
+marketplace.json is automatically generated by scripts/sync-registry.mjs. It is the manifest that Claude Code uses to discover and install the bundle as a plugin.
 
 ```json
 {
-  "name": "quirk-skills",
-  "owner": {
-    "name": "quantumquirkxyz",
-    "url": "https://github.com/quantumquirkxyz/skills-quirk"
+  name: quirk-skills,
+  owner: {
+    name: quantumquirkxyz,
+    url: https://github.com/quantumquirkxyz/skills-quirk
   },
-  "metadata": {
-    "description": "A portable, validated skills bundle...",
-    "version": "1.0.0",
-    "license": "MIT",
-    "repository": "https://github.com/quantumquirkxyz/skills-quirk"
+  metadata: {
+    description: A portable, validated skills bundle...,
+    version: 1.0.0,
+    license: MIT,
+    repository: https://github.com/quantumquirkxyz/skills-quirk
   },
-  "plugins": [
+  plugins: [
     {
-      "name": "quirk-ai",
-      "description": "Quirk AI skills",
-      "version": "1.0.0",
-      "skillsDir": ".agents/skills/ai",
-      "skills": [
+      name: quirk-ai,
+      description: Quirk AI skills,
+      version: 1.0.0,
+      skillsDir: .agents/skills/ai,
+      skills: [
         {
-          "name": "llmops",
-          "description": "LLMOps...",
-          "category": "ai",
-          "version": "1",
-          "maturity": "stable",
-          "risk": "medium",
-          "trustTier": "3",
-          "capabilities": [...],
-          "sideEffects": [...],
-          "path": ".agents/skills/ai/llmops"
+          name: llmops,
+          description: LLMOps...,
+          category: ai,
+          version: 1,
+          maturity: stable,
+          risk: medium,
+          trustTier: 3,
+          capabilities: [...],
+          sideEffects: [...],
+          path: .agents/skills/ai/llmops
         }
       ]
     }
   ],
-  "skillsDir": ".agents/skills"
+  skillsDir: .agents/skills
 }
 ```
 
-Cada categoría se convierte en un plugin namespace dentro del marketplace.
+Each category is converted into a plugin namespace within the marketplace.
 
-### 3.3 CATALOG.md — Catálogo auto-generado
+### 3.3 CATALOG.md — Auto-generated catalog
 
-`CATALOG.md` es un documento Markdown generado por `scripts/sync-registry.mjs` que lista todas las skills organizadas por categoría en formato tabla.
+CATALOG.md is a Markdown document generated by scripts/sync-registry.mjs that lists all skills organized by category in table format.
 
 ```markdown
 # Quirk Skills Catalog
@@ -239,11 +239,11 @@ Cada categoría se convierte en un plugin namespace dentro del marketplace.
 | [mlops](.agents/skills/ai/mlops) | 1 | stable | medium | 3 | MLOps (feature stores, model registry...) |
 ```
 
-El catálogo se regenera con `npx skills-quirk sync --write` o `npx skills-quirk catalog --write`.
+The catalog is regenerated with npx skills-quirk sync --write or npx skills-quirk catalog --write.
 
 ### 3.4 llms.txt — Agent-discovery entrypoint
 
-`llms.txt` es un archivo de texto plano generado por `scripts/sync-registry.mjs` diseñado para que agentes de IA descubran el bundle sin necesidad de parsear Markdown complejo.
+llms.txt is a plain text file generated by scripts/sync-registry.mjs designed for AI agents to discover the bundle without parsing complex Markdown.
 
 ```text
 # Quirk Skills - Agent Discovery Entrypoint
@@ -269,91 +269,102 @@ npx skills-quirk add quirk-skills
 - backend: 12 skills
 ```
 
-El archivo incluye instalación rápida, índice alfabético de skills y conteo por categoría.
+The file includes quick install, alphabetical skills index, and category counts.
 
 ### 3.5 plugins/ — Namespace plugin bundles
 
-El directorio `plugins/` contiene bundles de skills organizadas por dominio tecnológico. Cada plugin es un directorio autocontenido con su propio `.claude-plugin/plugin.json`.
+The plugins/ directory contains skill bundles organized by technology domain. Each plugin is a self-contained directory with its own .claude-plugin/plugin.json.
 
-| Plugin | Ruta | Skills incluidas |
+| Plugin | Path | Included skills |
 |---|---|---|
-| `quirk-fullstack` | `plugins/fullstack/` | react, nextjs, typescript, testing, accessibility, frontend-design, state-management, styling |
-| `quirk-devops` | `plugins/devops/` | docker, kubernetes, terraform, ci-cd, monitoring, incident-response, chaos-engineering |
-| `quirk-ai-ml` | `plugins/ai-ml/` | ai-prompt-engineering, rag-pipeline, llm-eval, llm-fine-tuning, mlops, ai-model-evaluation |
+| quirk-fullstack | plugins/fullstack/ | react, nextjs, typescript, testing, accessibility, frontend-design, state-management, styling |
+| quirk-devops | plugins/devops/ | docker, kubernetes, terraform, ci-cd, monitoring, incident-response, chaos-engineering |
+| quirk-ai-ml | plugins/ai-ml/ | ai-prompt-engineering, rag-pipeline, llm-eval, llm-fine-tuning, mlops, ai-model-evaluation |
 
-Cada plugin puede distribuirse independientemente y consume un subconjunto específico del bundle.
+Each plugin can be distributed independently and consumes a specific subset of the bundle.
 
 ---
 
 ## 4. MCP server
 
-El MCP server expone el registry de skills como herramientas MCP (Model Context Protocol), permitiendo que agentes externos descubran, buscan y validan skills de forma estandarizada.
+The MCP server exposes the skills registry as MCP (Model Context Protocol) tools, allowing external agents to discover, search, and validate skills in a standardized way.
 
-### Ubicación
+### Location
 
 ```
 .agents/skills/platform/mcp-server/mcp-skills-server.mjs
 ```
 
-### Herramientas expuestas
+### Exposed tools
 
-| Herramienta | Descripción | Parámetros |
+| Tool | Description | Parameters |
 |---|---|---|
-| `list_skills` | Lista todas las skills, opcionalmente filtradas por categoría o agente | `category?`, `agent?` |
-| `get_skill` | Obtiene el contenido completo de `SKILL.md` | `name` (requerido), `version?` |
-| `search_skills` | Busca skills por query en nombre, descripción y capabilities | `query` (requerido), `limit?` |
-| `resolve_skill_for_task` | Recomienda la mejor skill para una descripción de tarea | `task` (requerido) |
-| `validate_skill` | Valida una skill contra los estándares quirk | `name` (requerido) |
-| `score_skill` | Calcula puntuación 0-100 con grade y tier | `name` (requerido) |
-| `get_registry_info` | Obtiene metadatos y estadísticas del registry | (sin parámetros) |
+| list_skills | Lists all skills, optionally filtered by category or agent | category?, agent? |
+| get_skill | Gets the full content of SKILL.md | name (required), version? |
+| search_skills | Searches skills by query in name, description, and capabilities | query (required), limit? |
+| resolve_skill_for_task | Recommends the best skill for a task description | task (required) |
+| validate_skill | Validates a skill against quirk standards | name (required) |
+| score_skill | Calculates score 0-100 with grade and tier | name (required) |
+| get_registry_info | Gets registry metadata and statistics | (no parameters) |
 
-### Uso en modo stdio
+### Usage in stdio mode
 
-El modo stdio es el estándar para integración con clientes MCP como Claude Desktop, Cursor o IDEs compatibles.
+Stdio mode is the standard for integration with MCP clients like Claude Desktop, Cursor, or compatible IDEs.
 
 ```bash
 node .agents/skills/platform/mcp-server/mcp-skills-server.mjs --stdio
 ```
 
-El servidor lee solicitudes JSON-RPC desde `stdin` y escribe respuestas a `stdout`.
+The server reads JSON-RPC requests from stdin and writes responses to stdout.
 
-**Ejemplo de solicitud:**
+**Example request:**
 
 ```json
 {
-  "jsonrpc": "2.0",
-  "id": 1,
-  "method": "tools/call",
-  "params": {
-    "name": "search_skills",
-    "arguments": {
-      "query": "react testing",
-      "limit": 5
+  jsonrpc: 2.0,
+  id: 1,
+  method: tools/call,
+  params: {
+    name: search_skills,
+    arguments: {
+      query: react testing,
+      limit: 5
     }
   }
 }
 ```
 
-**Ejemplo de respuesta:**
+**Example response:**
 
 ```json
 {
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "content": [
+  jsonrpc: 2.0,
+  id: 1,
+  result: {
+    content: [
       {
-        "type": "text",
-        "text": "{\n  \"query\": \"react testing\",\n  \"results\": [\n    {\n      \"name\": \"frontend-testing\",\n      \"category\": \"frontend\",\n      \"description\": \"Frontend testing (Vitest, Testing Library, Playwright...)\",\n      \"score\": 15\n    }\n  ],\n  \"total\": 1\n}"
+        type: text,
+        text: {
+  query: react testing,
+  results: [
+    {
+      name: frontend-testing,
+      category: frontend,
+      description: Frontend testing (Vitest, Testing Library, Playwright...),
+      score: 15
+    }
+  ],
+  total: 1
+}
       }
     ]
   }
 }
 ```
 
-### Uso en modo HTTP
+### Usage in HTTP mode
 
-El modo HTTP expone el servidor en un puerto TCP para consumo por servicios remotos o proxies.
+HTTP mode exposes the server on a TCP port for consumption by remote services or proxies.
 
 ```bash
 node .agents/skills/platform/mcp-server/mcp-skills-server.mjs --port 3000
@@ -361,69 +372,67 @@ node .agents/skills/platform/mcp-server/mcp-skills-server.mjs --port 3000
 
 **Endpoints:**
 
-| Método | Ruta | Descripción |
+| Method | Route | Description |
 |---|---|---|
-| `POST` | `/mcp` | Proxy JSON-RPC para herramientas MCP |
-| `GET` | `/health` | Health check con conteo de skills |
+| POST | /mcp | JSON-RPC proxy for MCP tools |
+| GET | /health | Health check with skill count |
 
-**Ejemplo de solicitud HTTP:**
+**Example HTTP request:**
 
 ```bash
-curl -X POST http://localhost:3000/mcp \
-  -H "Content-Type: application/json" \
-  -d '{
-    "jsonrpc": "2.0",
-    "id": 1,
-    "method": "tools/call",
-    "params": {
-      "name": "resolve_skill_for_task",
-      "arguments": {
-        "task": "I need to design a REST API with authentication"
+curl -X POST http://localhost:3000/mcp   -H "Content-Type: application/json"   -d '{
+    jsonrpc: 2.0,
+    id: 1,
+    method: tools/call,
+    params: {
+      name: resolve_skill_for_task,
+      arguments: {
+        task: I need to design a REST API with authentication
       }
     }
   }'
 ```
 
-**Ejemplo de health check:**
+**Example health check:**
 
 ```bash
 curl http://localhost:3000/health
 ```
 
-**Respuesta:**
+**Response:**
 
 ```json
 {
-  "status": "ok",
-  "skills": 229
+  status: ok,
+  skills: 229
 }
 ```
 
-### Inicialización MCP
+### MCP Initialization
 
 ```json
 {
-  "jsonrpc": "2.0",
-  "id": 1,
-  "method": "initialize",
-  "params": {}
+  jsonrpc: 2.0,
+  id: 1,
+  method: initialize,
+  params: {}
 }
 ```
 
-**Respuesta:**
+**Response:**
 
 ```json
 {
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "protocolVersion": "2024-11-05",
-    "capabilities": {
-      "tools": {}
+  jsonrpc: 2.0,
+  id: 1,
+  result: {
+    protocolVersion: 2024-11-05,
+    capabilities: {
+      tools: {}
     },
-    "serverInfo": {
-      "name": "quirk-skills-mcp",
-      "version": "1.0.0"
+    serverInfo: {
+      name: quirk-skills-mcp,
+      version: 1.0.0
     }
   }
 }
@@ -431,101 +440,101 @@ curl http://localhost:3000/health
 
 ---
 
-## 5. Proceso de sync
+## 5. Sync Process
 
-El proceso de sync copia el bundle desde el repositorio canónico a un repositorio destino, preservando symlinks, lockfiles y estructura.
+The sync process copies the bundle from the canonical repository to a destination repository, preserving symlinks, lockfiles, and structure.
 
-### 5.1 sync-bundle.mjs — Sync de bundle completo
+### 5.1 sync-bundle.mjs — Full bundle sync
 
 ```
 .agents/skills/platform/sync-bundle.mjs <target-repo> [--write] [--force]
 ```
 
-### Modo dry-run (por defecto)
+### Dry-run mode (default)
 
-Ejecutar sin `--write` muestra qué archivos se copiarían y detecta conflictos sin modificar el destino.
+Running without --write shows which files would be copied and detects conflicts without modifying the destination.
 
 ```bash
 node .agents/skills/platform/sync-bundle.mjs /path/to/target-repo
 ```
 
-**Salida en caso de conflictos:**
+**Output in case of conflicts:**
 
 ```json
 {
-  "status": "blocked",
-  "write": false,
-  "target": "/path/to/target-repo",
-  "conflicts": [
-    ".agents/skills/foundation/agent-canvas/SKILL.md",
-    "docs/agents/adoption-guide.md"
+  status: blocked,
+  write: false,
+  target: /path/to/target-repo,
+  conflicts: [
+    .agents/skills/foundation/agent-canvas/SKILL.md,
+    docs/agents/adoption-guide.md
   ],
-  "note": "Use --force with --write only after reviewing target-local changes."
+  note: Use --force with --write only after reviewing target-local changes.
 }
 ```
 
-**Salida en caso de éxito (dry-run):**
+**Output on success (dry-run):**
 
 ```json
 {
-  "status": "pass",
-  "mode": "dry-run",
-  "target": "/path/to/target-repo",
-  "files": 1523,
-  "note": "No files written. Add --write to apply."
+  status: pass,
+  mode: dry-run,
+  target: /path/to/target-repo,
+  files: 1523,
+  note: No files written. Add --write to apply.
 }
 ```
 
-### Modo apply (--write)
+### Apply mode (--write)
 
-Ejecutar con `--write` copia los archivos al destino y regenera los symlinks de `.claude/skills/`.
+Running with --write copies files to the destination and regenerates .claude/skills/ symlinks.
 
 ```bash
 node .agents/skills/platform/sync-bundle.mjs /path/to/target-repo --write
 ```
 
-**Salida:**
+**Output:**
 
 ```json
 {
-  "status": "pass",
-  "mode": "write",
-  "target": "/path/to/target-repo",
-  "files": 1523,
-  "note": "Bundle synced."
+  status: pass,
+  mode: write,
+  target: /path/to/target-repo,
+  files: 1523,
+  note: Bundle synced.
 }
 ```
 
-### Archivos sincronizados
+### Synchronized files
 
-| Archivo / Directorio | Descripción |
+| File / Directory | Description |
 |---|---|
-| `.agents/AGENTS.md` | Instrucciones del repository agent |
-| `.agents/skills/` | Skills canónicas completas |
-| `docs/agents/` | Documentación de método |
-| `docs/adr/README.md` | Entry point de ADRs |
-| `tooling/case-studies/README.md` | Template de case studies |
-| `tooling/case-studies/template.md` | Template de case studies |
-| `AUTHORSHIP.md` | Authorship e integrity |
-| `CONTEXT.md` | Vocabulario local |
-| `README.md` | Documentación principal |
-| `LICENSE` | Licencia MIT |
-| `VERSION` | Versión actual del bundle |
-| `CHANGELOG.md` | Cambios por versión |
-| `skills-lock.json` | Hash canónico de skills |
+| .agents/AGENTS.md | Repository agent instructions |
+| .agents/skills/ | Complete canonical skills |
+| docs/agents/ | Method documentation |
+| docs/adr/README.md | ADR entry point |
+| tooling/case-studies/README.md | Case studies template |
+| tooling/case-studies/template.md | Case studies template |
+| AUTHORSHIP.md | Authorship and integrity |
+| CONTEXT.md | Local vocabulary |
+| README.md | Main documentation |
+| LICENSE | MIT License |
+| VERSION | Current bundle version |
+| CHANGELOG.md | Changes by version |
+| skills-lock.json | Canonical skill hash |
 
-### Comportamiento de symlinks
+### Symlink behavior
 
-El sync regenera `.claude/skills/` como symlinks relativos apuntando a `.agents/skills/`. Si un symlink existe pero el destino no es un symlink, el sync se bloquea a menos que se use `--force`.
+The sync regenerates .claude/skills/ as relative symlinks pointing to .agents/skills/. If a symlink exists but the destination is not a symlink, the sync blocks unless --force is used.
 
 ```bash
-# Ejemplo de symlink generado
+# Example generated symlink
 .claude/skills/agent-canvas -> ../../.agents/skills/foundation/agent-canvas
 ```
 
-### 5.2 sync-registry.mjs — Sync de registry a artefactos
+### 5.2 sync-registry.mjs — Registry to artifacts sync
 
-`scripts/sync-registry.mjs` es el script que regenera los artefactos de distribución desde `registry.yaml` y el filesystem de skills.
+scripts/sync-registry.mjs is the script that regenerates distribution artifacts from registry.yaml and the skills filesystem.
 
 ```bash
 # Dry-run
@@ -535,102 +544,102 @@ node scripts/sync-registry.mjs
 node scripts/sync-registry.mjs --write
 ```
 
-**Artefactos generados:**
+**Generated artifacts:**
 
-| Artefacto | Ruta | Descripción |
+| Artifact | Path | Description |
 |---|---|---|
-| Marketplace manifest | `.claude-plugin/marketplace.json` | Manifiesto para Claude Code |
-| Catálogo | `CATALOG.md` | Catálogo legible de skills |
-| Agent discovery | `llms.txt` | Entrypoint para agentes de IA |
-| Symlinks | `.claude/skills/*` | Vista de compatibilidad |
+| Marketplace manifest | .claude-plugin/marketplace.json | Manifest for Claude Code |
+| Catalog | CATALOG.md | Human-readable skills catalog |
+| Agent discovery | llms.txt | Entry point for AI agents |
+| Symlinks | .claude/skills/* | Compatibility view |
 
 ---
 
-## 6. Sistema de plugins
+## 6. Plugin system
 
-El sistema de plugins permite distribuir subconjuntos namespaceados del bundle para dominios específicos.
+The plugin system allows distributing namespaced subsets of the bundle for specific domains.
 
-### 6.1 plugin.json — Estructura del manifiesto
+### 6.1 plugin.json — Manifest structure
 
-Cada plugin se define en `.claude-plugin/plugin.json` dentro de su directorio.
+Each plugin is defined in .claude-plugin/plugin.json within its directory.
 
-#### Plugin raíz (quirk-skills)
+#### Root plugin (quirk-skills)
 
-**Ubicación:** `.claude-plugin/plugin.json`
-
-```json
-{
-  "name": "quirk-skills",
-  "owner": {
-    "name": "quantumquirkxyz",
-    "url": "https://github.com/quantumquirkxyz/skills-quirk"
-  },
-  "metadata": {
-    "description": "A portable, validated skills bundle...",
-    "version": "1.0.0",
-    "license": "MIT",
-    "repository": "https://github.com/quantumquirkxyz/skills-quirk"
-  },
-  "plugins": [],
-  "skillsDir": ".agents/skills"
-}
-```
-
-#### Plugin namespaceado (ejemplo: fullstack)
-
-**Ubicación:** `plugins/fullstack/.claude-plugin/plugin.json`
+**Location:** .claude-plugin/plugin.json
 
 ```json
 {
-  "name": "quirk-fullstack",
-  "version": "1.0.0",
-  "description": "Fullstack development skills for Quirk: React, Next.js, TypeScript, testing, accessibility",
-  "author": {
-    "name": "quantumquirkxyz",
-    "url": "https://github.com/quantumquirkxyz/skills-quirk"
+  name: quirk-skills,
+  owner: {
+    name: quantumquirkxyz,
+    url: https://github.com/quantumquirkxyz/skills-quirk
   },
-  "skills": [
-    "react", "nextjs", "typescript", "testing", "accessibility",
-    "frontend-design", "state-management", "styling"
-  ],
-  "agents": [],
-  "commands": [
-    "ship-subissue", "review-pr"
-  ],
-  "hooks": [],
-  "mcpServers": []
+  metadata: {
+    description: A portable, validated skills bundle...,
+    version: 1.0.0,
+    license: MIT,
+    repository: https://github.com/quantumquirkxyz/skills-quirk
+  },
+  plugins: [],
+  skillsDir: .agents/skills
 }
 ```
 
-### 6.2 Campos del manifiesto
+#### Namespaced plugin example (fullstack)
 
-| Campo | Tipo | Descripción |
+**Location:** plugins/fullstack/.claude-plugin/plugin.json
+
+```json
+{
+  name: quirk-fullstack,
+  version: 1.0.0,
+  description: Fullstack development skills for Quirk: React, Next.js, TypeScript, testing, accessibility,
+  author: {
+    name: quantumquirkxyz,
+    url: https://github.com/quantumquirkxyz/skills-quirk
+  },
+  skills: [
+    react, nextjs, typescript, testing, accessibility,
+    frontend-design, state-management, styling
+  ],
+  agents: [],
+  commands: [
+    ship-subissue, review-pr
+  ],
+  hooks: [],
+  mcpServers: []
+}
+```
+
+### 6.2 Manifest fields
+
+| Field | Type | Description |
 |---|---|---|
-| `name` | string | Nombre único del plugin |
-| `version` | string | Versión del plugin |
-| `description` | string | Descripción humana |
-| `author` | object | Autor con `name` y `url` |
-| `metadata` | object | Metadatos opcionales (description, version, license, repository) |
-| `skills` | string[] | Lista de skills incluidas en el plugin |
-| `agents` | string[] | Agentes incluidos (actualmente vacío en todos los plugins) |
-| `commands` | string[] | Comandos de slash expuestos |
-| `hooks` | array | Hooks de ciclo de vida (actualmente vacío en todos los plugins) |
-| `mcpServers` | array | Servidores MCP incluidos (actualmente vacío en todos los plugins) |
+| name | string | Unique plugin name |
+| version | string | Plugin version |
+| description | string | Human description |
+| author | object | Author with name and url |
+| metadata | object | Optional metadata (description, version, license, repository) |
+| skills | string[] | List of skills included in the plugin |
+| agents | string[] | Included agents (currently empty in all plugins) |
+| commands | string[] | Exposed slash commands |
+| hooks | array | Lifecycle hooks (currently empty in all plugins) |
+| mcpServers | array | Included MCP servers (currently empty in all plugins) |
 
-### 6.3 Plugins disponibles
+### 6.3 Available plugins
 
-| Plugin | Ruta | Dominio | Skills | Comandos |
+| Plugin | Path | Domain | Skills | Commands |
 |---|---|---|---|---|
-| `quirk-skills` | `.claude-plugin/plugin.json` | Completo | 229 | — |
-| `quirk-fullstack` | `plugins/fullstack/.claude-plugin/plugin.json` | Fullstack | 8 | ship-subissue, review-pr |
-| `quirk-devops` | `plugins/devops/.claude-plugin/plugin.json` | DevOps | 7 | wayfinder, to-tickets |
-| `quirk-ai-ml` | `plugins/ai-ml/.claude-plugin/plugin.json` | AI/ML | 6 | — |
+| quirk-skills | .claude-plugin/plugin.json | Full | 229 | — |
+| quirk-fullstack | plugins/fullstack/.claude-plugin/plugin.json | Fullstack | 8 | ship-subissue, review-pr |
+| quirk-devops | plugins/devops/.claude-plugin/plugin.json | DevOps | 7 | wayfinder, to-tickets |
+| quirk-ai-ml | plugins/ai-ml/.claude-plugin/plugin.json | AI/ML | 6 | — |
 
 ---
 
-## 7. Flujo de distribución completo
+## 7. Complete distribution flow
 
-El flujo completo desde el registry hasta el consumidor final:
+The full flow from registry to final consumer:
 
 ```mermaid
 flowchart TD
@@ -647,19 +656,19 @@ flowchart TD
 
     L[npx skills-quirk sync --write] --> G
 
-    M[Agente externo] -->|stdio / HTTP| I
-    N[Claude Code] -->|lee| C
-    O[Humano] -->|ejecuta| G
-    P[Repo destino] -->|recibe| Q[sync-bundle.mjs --write]
+    M[External agent] -->|stdio / HTTP| I
+    N[Claude Code] -->|reads| C
+    O[Human] -->|runs| G
+    P[Destination repo] -->|receives| Q[sync-bundle.mjs --write]
 ```
 
 ---
 
-## 8. Integración con IDEs
+## 8. IDE integration
 
 ### Claude Code
 
-Claude Code consume el bundle a través de `.claude-plugin/marketplace.json` y `.claude/skills/`. El marketplace se sincroniza con:
+Claude Code consumes the bundle through .claude-plugin/marketplace.json and .claude/skills/. The marketplace is synchronized with:
 
 ```bash
 npx skills-quirk sync --write
@@ -667,39 +676,39 @@ npx skills-quirk sync --write
 
 ### OpenCode
 
-OpenCode consume skills desde `.opencode/` o `.claude/skills/`. El sync-registry puede generar el layout compatible.
+OpenCode consumes skills from .opencode/ or .claude/skills/. sync-registry can generate the compatible layout.
 
 ### Cursor / Codex
 
-Estos IDEs consumen skills desde `.claude/skills/` o el directorio configurado en su respectiva configuración de agent skills. Los symlinks garantizan paridad.
+These IDEs consume skills from .claude/skills/ or the directory configured in their respective agent skills configuration. Symlinks guarantee parity.
 
 ---
 
-## 9. Canales de release
+## 9. Release channels
 
-El bundle distribuye skills a través de canales de release definidos en `registry.yaml`:
+The bundle distributes skills through release channels defined in registry.yaml:
 
-| Canal | Propósito | Estabilidad |
+| Channel | Purpose | Stability |
 |---|---|---|
-| `stable` | Producción. Skills validadas y con score mínimo. | Alta |
-| `beta` | Preview. Skills en validación avanzada. | Media |
-| `canary` | Experimental. Skills en desarrollo activo. | Baja |
+| stable | Production. Validated skills with minimum score. | High |
+| beta | Preview. Skills in advanced validation. | Medium |
+| canary | Experimental. Skills in active development. | Low |
 
-El canal por defecto es `stable`. Los updates gateados por evidencia (`evidenceGatedUpdates: true`) requieren evidencia explícita según la categoría de cambio antes de promover una skill entre canales.
+The default channel is stable. Evidence-gated updates (evidenceGatedUpdates: true) require explicit evidence according to the change category before promoting a skill between channels.
 
 ---
 
-## 10. Referencias cruzadas
+## 10. Cross-references
 
-| Documento | Propósito |
+| Document | Purpose |
 |---|---|
-| `docs/wiki/Architecture.md` | Arquitectura completa del bundle |
-| `docs/agents/adoption-guide.md` | Guía de instalación y sync |
-| `docs/wiki/Installation.md` | Instalación paso a paso |
-| `docs/wiki/Governance.md` | Lifecycle y evidencia gated updates |
-| `registry.yaml` | Source of truth |
-| `bin/skills-quirk.js` | CLI NPX |
-| `.agents/skills/platform/mcp-server/mcp-skills-server.mjs` | MCP server |
-| `.agents/skills/platform/sync-bundle.mjs` | Sync de bundle a repo destino |
-| `scripts/sync-registry.mjs` | Sync de registry a artefactos |
-| `schema/registry.schema.json` | JSON Schema para registry.yaml |
+| docs/wiki/Architecture.md | Complete bundle architecture |
+| docs/agents/adoption-guide.md | Installation and sync guide |
+| docs/wiki/Installation.md | Step-by-step installation |
+| docs/wiki/Governance.md | Lifecycle and evidence-gated updates |
+| registry.yaml | Source of truth |
+| bin/skills-quirk.js | NPX CLI |
+| .agents/skills/platform/mcp-server/mcp-skills-server.mjs | MCP server |
+| .agents/skills/platform/sync-bundle.mjs | Bundle sync to destination repo |
+| scripts/sync-registry.mjs | Registry to artifacts sync |
+| schema/registry.schema.json | JSON Schema for registry.yaml

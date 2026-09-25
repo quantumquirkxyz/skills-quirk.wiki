@@ -1,8 +1,8 @@
 # quirk Method
 
-El `quirk` method es un flujo de trabajo para el desarrollo de proyectos asistido por agentes. Está diseñado para repositorios donde el trabajo debe pasar de una intención ambigua a una entrega revisada sin perder contexto, ampliar el alcance ni ocultar riesgos.
+The `quirk` method is a workflow for agent-assisted project development. It is designed for repositories where work must move from an ambiguous intent to a reviewed delivery without losing context, expanding scope, or hiding risks.
 
-## Principios
+## Principles
 
 ```mermaid
 mindmap
@@ -17,33 +17,33 @@ mindmap
         Fallar cerrado ante incertidumbre
 ```
 
-- **Contexto antes de acción.** Construye un context pack fresco antes de trabajar en tareas amplias. Prefiere documentos del repo, ADRs, estado del issue tracker y evidencia directa del código sobre la memoria.
-- **Preguntas antes de compromisos.** Usa `grill` o `grill-with-docs` cuando el trabajo sea ambiguo. Las decisiones se toman con el usuario, no se adivinan.
-- **Artefactos sobre vibes.** Las especificaciones, tickets, cuerpos de PR, planes de revisión, notas de implementación, ADRs y handoffs deben ser lo suficientemente duraderos como para que otro agente los consuma después, y la forma de cada artefacto debe pertenecer al skill que lo emite.
-- **Slices verticales sobre dumps horizontales.** Los tickets deben ser rutas estrechas y completas a través de comportamiento, validación y entrega.
-- **Medición antes de reparación.** `review-pr` mide Standards y Spec por separado. `plan-review-fixes` planifica. `implement-review-fixes` ejecuta. `ship-subissue` envía.
-- **Estado de rama antes de reparación.** Si una rama de PR está en conflicto, resuelve ese problema de estado de rama primero con `resolving-merge-conflicts`, luego vuelve a la revisión y reparación.
-- **Especialización local del repo.** Cada proyecto posee su propio lenguaje de dominio, configuración del tracker, comandos y límites de riesgo.
-- **Fallar cerrado ante incertidumbre.** Puntos fijos faltantes, planes obsoletos, trazabilidad de issues poco clara, bloqueadores sin resolver y validaciones omitidas deben ser visibilizados.
+- **Context before action.** Build a fresh context pack before working on broad tasks. Prefer repo documents, ADRs, issue tracker status, and direct code evidence over memory.
+- **Questions before commitments.** Use `grill` or `grill-with-docs` when work is ambiguous. Decisions are made with the user, not guessed.
+- **Artifacts over vibes.** Specifications, tickets, PR bodies, review plans, implementation notes, ADRs, and handoffs must be durable enough for another agent to consume afterward, and the shape of each artifact must belong to the skill that emits it.
+- **Vertical slices over horizontal dumps.** Tickets must be narrow, complete paths through behavior, validation, and delivery.
+- **Measurement before repair.** `review-pr` measures Standards and Spec separately. `plan-review-fixes` plans. `implement-review-fixes` executes. `ship-subissue` ships.
+- **Branch state before repair.** If a PR branch is in conflict, resolve that branch-state problem first with `resolving-merge-conflicts`, then return to review and repair.
+- **Repo-local specialization.** Each project owns its own domain language, tracker configuration, commands, and risk boundaries.
+- **Fail closed on uncertainty.** Missing fixed points, obsolete plans, unclear issue traceability, unresolved blockers, and skipped validations must be surfaced.
 
-## Vocabulario
+## Vocabulary
 
-| Término | Significado |
+| Term | Meaning |
 |---|---|
-| **Context pack** | Un conjunto acotado de lecturas frescas y procedencia para el siguiente skill |
-| **Lenguaje de dominio** | Los términos elegidos por el proyecto, registrados en `CONTEXT.md` y ADRs |
-| **Seam** | El límite público donde el diseño, la implementación, las pruebas o las operaciones se vuelven explícitas |
-| **Tracer bullet** | Un ticket que hace funcionar un comportamiento end-to-end estrecho |
-| **Frontier** | Tickets que están desbloqueados y son reclamables ahora |
-| **Review axis** | Una de dos dimensiones de revisión independientes: Standards o Spec |
-| **Repair plan** | Un comentario duradero en PR que convierte hallazgos en correcciones acotadas y validadas |
-| **Ship state** | La revisión está limpia, la validación es conocida, y el trabajo vinculado puede ser mergeado o completado |
-| **Agent Canvas** | Workspace/session control skill (`agent-canvas`) para persistencia multi-agente y continuidad cross-device |
-| **Context Engine** | Dynamic context retrieval (`context-engine`) via RAG desde issues, docs y traces |
-| **Subagent Swarm** | Coordinated sub-agent roles (`subagent-swarm`) con handoff contracts explícitos |
-| **Work Item Router** | Routing script (`work-item-router.mjs`) que mapea descripciones a skills apropiadas |
+| **Context pack** | A bounded set of fresh reads and provenance for the next skill |
+| **Domain language** | The terms chosen by the project, recorded in `CONTEXT.md` and ADRs |
+| **Seam** | The public boundary where design, implementation, testing, or operations become explicit |
+| **Tracer bullet** | A ticket that makes a narrow end-to-end behavior work |
+| **Frontier** | Tickets that are unlocked and claimable now |
+| **Review axis** | One of two independent review dimensions: Standards or Spec |
+| **Repair plan** | A durable PR comment that turns findings into bounded, validated fixes |
+| **Ship state** | Review is clean, validation is known, and linked work can be merged or completed |
+| **Agent Canvas** | Workspace/session control skill (`agent-canvas`) for multi-agent persistence and cross-device continuity |
+| **Context Engine** | Dynamic context retrieval (`context-engine`) via RAG from issues, docs, and traces |
+| **Subagent Swarm** | Coordinated sub-agent roles (`subagent-swarm`) with explicit handoff contracts |
+| **Work Item Router** | Routing script (`work-item-router.mjs`) that maps descriptions to appropriate skills |
 
-## Flujo Canónico
+## Canonical Flow
 
 ```mermaid
 flowchart TD
@@ -60,61 +60,61 @@ flowchart TD
     I -->|no| K[ship-subissue]
 ```
 
-## Puntos de Entrada Alternativos
+## Alternative Entry Points
 
-| Skill | Cuándo usarlo |
+| Skill | When to use it |
 |---|---|
-| `project-development` | La forma o stack del proyecto aún no está clara |
-| `project-viability` | Se necesita una evaluación estructurada de la salud, arquitectura y escalabilidad del proyecto antes de seguir comprometiéndose |
-| `wayfinder` | El esfuerzo es demasiado grande para una sola sesión |
-| `triage` | Issues sin procesar o PRs externos necesitan clasificación |
-| `diagnosing-bugs` | Un fallo necesita un ciclo de reproducción ajustado |
-| `nextjs` | La superficie de una app Next.js necesita restricciones más claras |
-| `react` | La estructura de componentes React necesita restricciones más claras |
-| `postgres` | El esquema de PostgreSQL necesita restricciones más claras |
-| `auth` | El límite de autenticación necesita restricciones más claras |
-| `deployment` | El despliegue necesita restricciones más claras |
-| `monitoring-alerting` | El monitoreo necesita restricciones más claras |
+| `project-development` | The project's shape or stack is not yet clear |
+| `project-viability` | A structured assessment of project health, architecture, and scalability is needed before committing further |
+| `wayfinder` | The effort is too large for a single session |
+| `triage` | Unprocessed issues or external PRs need categorization |
+| `diagnosing-bugs` | A failure needs a tight reproduction loop |
+| `nextjs` | A Next.js app surface needs clearer constraints |
+| `react` | A React component structure needs clearer constraints |
+| `postgres` | A PostgreSQL schema needs clearer constraints |
+| `auth` | An auth boundary needs clearer constraints |
+| `deployment` | Deployment needs clearer constraints |
+| `monitoring-alerting` | Monitoring needs clearer constraints |
 
-## Barra de Calidad
+## Quality Bar
 
-Un artefacto quirk es aceptable cuando responde:
+A quirk artifact is acceptable when it answers:
 
-| Pregunta | Por qué importa |
+| Question | Why it matters |
 |---|---|
-| ¿Cuál es la fuente de verdad? | Previene deriva y duplicación |
-| ¿Qué está en alcance? | Mantiene los slices estrechos y reclamables |
-| ¿Qué está explícitamente fuera de alcance? | Visibiliza riesgo temprano |
-| ¿Quién o qué consume este artefacto después? | Hace los handoffs duraderos |
-| ¿Qué evidencia prueba que está hecho? | Permite revisión y envío limpios |
-| ¿Qué riesgo permanece? | Preserva la incertidumbre para el siguiente paso |
+| What is the source of truth? | Prevents drift and duplication |
+| What is in scope? | Keeps slices narrow and claimable |
+| What is explicitly out of scope? | Surfaces risk early |
+| Who or what consumes this artifact afterward? | Makes handoffs durable |
+| What evidence proves it is done? | Enables clean review and shipping |
+| What risk remains? | Preserves uncertainty for the next step |
 
-Si un artefacto no puede responder esas preguntas, mejora el artefacto antes de enrutarlo río abajo.
+If an artifact cannot answer those questions, improve the artifact before routing it downstream.
 
-## Chequeos Operativos
+## Operational Checks
 
-El método se mantiene mediante checks ejecutables:
+The method is maintained through executable checks:
 
-| Check | Propósito |
+| Check | Purpose |
 |---|---|
-| `validate-skills.mjs` | Paridad del bundle y cobertura del lockfile |
-| `audit-semantics.mjs` | Deriva semántica, nombres retirados, templates débiles, enlaces, señales de riesgo |
-| `evaluate-scenarios.mjs` | Expectativas de rutas de flujo de trabajo |
-| `evaluate-behavioral-fixtures.mjs` | Forma de artefacto representativa |
-| `check-all.mjs` | Gate local completo |
+| `validate-skills.mjs` | Bundle parity and lockfile coverage |
+| `audit-semantics.mjs` | Semantic drift, retired names, weak templates, links, risk signals |
+| `evaluate-scenarios.mjs` | Workflow path expectations |
+| `evaluate-behavioral-fixtures.mjs` | Representative artifact shape |
+| `check-all.mjs` | Full local gate |
 
-## Clases de Provenance
+## Provenance Classes
 
-- **Original quirk:** authored en este repositorio para el flujo de trabajo quirk.
-- **Rediseño quirk:** basado en una forma de flujo pública o previa existente, luego reescrita, renombrada, rerouteada o re-scopeada al sistema quirk.
-- **Nombre de compatibilidad retenido:** un nombre de comando estable mantenido porque es útil para los usuarios, mientras el comportamiento circundante pertenece a este bundle.
-- **Alias legacy retirado:** un nombre antiguo removido intencionalmente del enrutamiento activo.
+- **Original quirk:** authored in this repository for the quirk workflow.
+- **quirk redesign:** based on an existing public or previous flow shape, then rewritten, renamed, rerouted, or re-scoped into the quirk system.
+- **Retained compatibility name:** a stable command name kept because it is useful for users, while the surrounding behavior belongs to this bundle.
+- **Retired legacy alias:** an old name intentionally removed from active routing.
 
-## Regla de Mantenimiento
+## Maintenance Rule
 
-Al agregar, renombrar o retirar un skill:
+When adding, renaming, or retiring a skill:
 
-1. Actualiza este archivo de procedencia.
-2. Actualiza `docs/agents/skills-map.md`.
-3. Actualiza o agrega scenario fixtures bajo `.agents/skills/skill-dev/evaluate-skill/scenarios/` y behavioral fixtures bajo `.agents/skills/skill-dev/evaluate-skill/behavioral-fixtures/` cuando el skill cambie rutas o formas de artefacto.
-4. Ejecuta `validate-skills.mjs`, `audit-semantics.mjs` y `evaluate-scenarios.mjs`.
+1. Update this provenance file.
+2. Update `docs/agents/skills-map.md`.
+3. Update or add scenario fixtures under `.agents/skills/skill-dev/evaluate-skill/scenarios/` and behavioral fixtures under `.agents/skills/skill-dev/evaluate-skill/behavioral-fixtures/` when the skill changes paths or artifact shapes.
+4. Run `validate-skills.mjs`, `audit-semantics.mjs`, and `evaluate-scenarios.mjs`.

@@ -1,64 +1,64 @@
-# Instalación de quirk Skills
+# Installation of quirk Skills
 
-> Guía completa para instalar y sincronizar el bundle `quirk Skills` en cualquier repositorio. Incluye métodos de instalación, flujo de adopción, primeros pasos, reglas de especialización, checklist de readiness y mantenimiento.
+> Complete guide for installing and synchronizing the quirk Skills bundle in any repository. Includes installation methods, adoption flow, first steps, specialization rules, readiness checklist, and maintenance.
 
 ```text
-[ PORT  ] INSTALACIÓN
+[ PORT  ] INSTALLATION
 ```
 
-## 1. Visión general
+## 1. Overview
 
-`quirk Skills` es un sistema de workflow portable diseñado para instalarse en cualquier repositorio y especializarse a través del `CONTEXT.md`, las ADRs, la configuración del issue tracker y skills específicas del stack. El bundle se entrega como un conjunto de archivos que se copian o sincronizan en el repositorio objetivo.
+quirk Skills is a portable workflow system designed to be installed in any repository and specialized through CONTEXT.md, ADRs, issue tracker configuration, and stack-specific skills. The bundle is delivered as a set of files that are copied or synchronized into the target repository.
 
-La instalación coloca tres elementos fundamentales en el repositorio objetivo:
+Installation places three fundamental elements in the target repository:
 
-| Elemento | Descripción |
+| Element | Description |
 |---|---|
-| **Skills canónicas** | 189 skills empaquetadas como `SKILL.md` con lockfile de hashes SHA-256 |
-| **Vista de compatibilidad** | Symlinks en `.claude/skills/` para consumidores que esperan ese layout |
-| **Documentación de método** | `CONTEXT.md`, `docs/agents/`, `AUTHORSHIP.md` y ADRs para especializar el bundle |
+| **Canonical skills** | 189 skills packaged as SKILL.md with SHA-256 lockfile hashes |
+| **Compatibility view** | Symlinks in .claude/skills/ for consumers expecting that layout |
+| **Method documentation** | CONTEXT.md, docs/agents/, AUTHORSHIP.md, and ADRs to specialize the bundle |
 
-Después de la instalación, el repositorio queda listo para ejecutar el flujo canónico: `ask-to` → `grill-with-docs` → `to-spec` → `to-tickets` → `implement` → `publish-open-pr` → `review-pr` → `ship-subissue`.
+After installation, the repository is ready to run the canonical flow: ask-to -> grill-with-docs -> to-spec -> to-tickets -> implement -> publish-open-pr -> review-pr -> ship-subissue.
 
-## 2. Prerrequisitos
+## 2. Prerequisites
 
-Antes de instalar el bundle, verifica que el repositorio objetivo cumpla con lo siguiente:
+Before installing the bundle, verify that the target repository meets the following:
 
-- **Git** disponible en el PATH (`git --version` debe funcionar).
-- **Node.js** 18+ instalado (necesario para ejecutar `check-all.mjs` y otros scripts de platform).
-- **Bash** como shell disponible (los scripts de instalación usan `bash`).
-- Permisos de escritura en el directorio raíz del repositorio objetivo.
-- El repositorio objetivo debe ser un repositorio Git válido (`git rev-parse --git-dir` debe funcionar).
+- **Git** available in PATH (git --version must work).
+- **Node.js** 18+ installed (required to run check-all.mjs and other platform scripts).
+- **Bash** available as shell (installation scripts use bash).
+- Write permissions in the target repository root directory.
+- The target repository must be a valid Git repository (git rev-parse --git-dir must work).
 
-> **Nota:** No es necesario tener `gh` (GitHub CLI) instalado para la instalación del bundle, pero sí lo es para ejecutar skills de publicación y operaciones como `publish-open-pr` y `ship-subissue`.
+> **Note:** gh (GitHub CLI) is not required for bundle installation, but it is required to run publishing and operations skills such as publish-open-pr and ship-subissue.
 
-## 3. Métodos de instalación
+## 3. Installation methods
 
-El bundle ofrece tres métodos de instalación según el punto de partida:
+The bundle offers three installation methods depending on the starting point:
 
-### 3.1 Instalador one-liner (curl)
+### 3.1 One-liner installer (curl)
 
-Ideal para instalar el bundle desde el repositorio upstream sin necesidad de clonar previamente:
+Ideal for installing the bundle from the upstream repository without cloning first:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/quantumquirkxyz/skills-quirk/main/scripts/install-quirk-skills.sh | bash
 ```
 
-Este método descarga y ejecuta `scripts/install-quirk-skills.sh` directamente desde GitHub, copiando el bundle al repositorio actual.
+This method downloads and runs scripts/install-quirk-skills.sh directly from GitHub, copying the bundle to the current repository.
 
-### 3.2 Desde un checkout local existente
+### 3.2 From an existing local checkout
 
-Si ya tienes una copia local del repositorio `skills-quirk`:
+If you already have a local copy of the skills-quirk repository:
 
 ```bash
 bash scripts/install-quirk-skills.sh
 ```
 
-Por defecto, el script usa el directorio que lo contiene como fuente y copia los archivos al repositorio actual.
+By default, the script uses the directory containing it as the source and copies files to the current repository.
 
-### 3.3 Desde un clone fresco
+### 3.3 From a fresh clone
 
-Para instalaciones limpias desde cero:
+For clean installs from scratch:
 
 ```bash
 git clone https://github.com/quantumquirkxyz/skills-quirk.git
@@ -66,41 +66,41 @@ cd skills-quirk
 bash scripts/install-quirk-skills.sh
 ```
 
-### 3.4 Uso avanzado del instalador
+### 3.4 Advanced installer usage
 
-El script `install-quirk-skills.sh` acepta argumentos opcionales:
-
-```bash
-bash scripts/install-quirk-skills.sh <ruta-repo-destino> [ruta-repo-fuente]
-```
-
-| Parámetro | Descripción |
-|---|---|
-| `<ruta-repo-destino>` | Ruta del repositorio donde se instalará el bundle. |
-| `[ruta-repo-fuente]` | Ruta del repositorio fuente. Si se omite, se usa el directorio del script. |
-
-Ejemplo:
+The install-quirk-skills.sh script accepts optional arguments:
 
 ```bash
-bash scripts/install-quirk-skills.sh /home/usuario/mi-proyecto /home/usuario/skills-quirk
+bash scripts/install-quirk-skills.sh <destination-repo-path> [source-repo-path]
 ```
 
-## 4. Archivos instalados
-
-El instalador copia los siguientes archivos y directorios al repositorio objetivo:
-
-| Archivo / Directorio | Propósito |
+| Parameter | Description |
 |---|---|
-| `.agents/skills/` | Skills canónicas con `SKILL.md` y lockfile. Contiene 189 skills organizadas por categoría. |
-| `.claude/skills/` | Vista de compatibilidad. Symlinks que exponen las skills canónicas a consumidores que esperan ese layout. |
-| `docs/agents/` | Documentación de método, provenance, adoption guide, skill templates, stack matrix, etc. |
-| `docs/adr/README.md` | Entry point de ADRs (obligatorio para documentar decisiones arquitectónicas). |
-| `CONTEXT.md` | Vocabulario local del repositorio: boundaries, naming conventions y dominio. |
-| `skills-lock.json` | Hash canónico SHA-256 de cada skill para integridad. |
+| <destination-repo-path> | Path of the repository where the bundle will be installed. |
+| [source-repo-path] | Path of the source repository. If omitted, the script directory is used. |
 
-### Capas del bundle instalado
+Example:
 
-El bundle se organiza en capas que interactúan entre sí:
+```bash
+bash scripts/install-quirk-skills.sh /home/user/my-project /home/user/skills-quirk
+```
+
+## 4. Installed files
+
+The installer copies the following files and directories to the target repository:
+
+| File / Directory | Purpose |
+|---|---|
+| .agents/skills/ | Canonical skills with SKILL.md and lockfile. Contains 189 skills organized by category. |
+| .claude/skills/ | Compatibility view. Symlinks exposing canonical skills to consumers expecting that layout. |
+| docs/agents/ | Method documentation, provenance, adoption guide, skill templates, stack matrix, etc. |
+| docs/adr/README.md | ADR entry point (required for documenting architectural decisions). |
+| CONTEXT.md | Local repository vocabulary: boundaries, naming conventions, and domain. |
+| skills-lock.json | Canonical SHA-256 hash of each skill for integrity. |
+
+### Installed bundle layers
+
+The bundle is organized in layers that interact with each other:
 
 ```mermaid
 flowchart LR
@@ -111,24 +111,24 @@ flowchart LR
     F[skills.json] --> G[npx skills compatibility]
     H[registry.yaml] --> I[marketplace.json]
     I --> J[Claude Code discovery]
-    K[CONTEXT.md] --> L[Vocabulario local]
+    K[CONTEXT.md] --> L[Local vocabulary]
     M[work-item-router.mjs] --> N[Routing governance]
 ```
 
-| Capa | Componentes | Propósito |
+| Layer | Components | Purpose |
 |---|---|---|
-| **Skills** | `.agents/skills/`, `.claude/skills/`, `skills-lock.json` | Definiciones canónicas y vista de compatibilidad |
-| **Método** | `CONTEXT.md`, `docs/agents/` | Vocabulario local, ADRs, guías de adopción |
-| **Ejecución** | `check-all.mjs`, `sync-bundle.mjs`, `work-item-router.mjs` | Validación, sincronización y routing |
-| **Calidad** | `quality-scorer.mjs`, `security-scanner.mjs`, `dependency-graph.mjs` | Scoring, seguridad y análisis de dependencias |
-| **Registry** | `registry.yaml`, `.claude-plugin/marketplace.json`, `CATALOG.md` | Distribución y descubrimiento |
-| **Runtime** | `mcp-skills-server.mjs`, `otel-skill-instrumentation.mjs` | Ejecución como MCP tools y traces |
-| **Governance** | `skill-evolver.mjs`, `audit-trail.mjs` | Evolución gated por evidencia y auditoría |
-| **Plataforma** | `bin/skills-quirk.js`, `site/`, `.claude-plugin/` | CLI NPX, sitio de descubrimiento y plugins |
+| **Skills** | .agents/skills/, .claude/skills/, skills-lock.json | Canonical definitions and compatibility view |
+| **Method** | CONTEXT.md, docs/agents/ | Local vocabulary, ADRs, adoption guides |
+| **Execution** | check-all.mjs, sync-bundle.mjs, work-item-router.mjs | Validation, synchronization, and routing |
+| **Quality** | quality-scorer.mjs, security-scanner.mjs, dependency-graph.mjs | Scoring, security, and dependency analysis |
+| **Registry** | registry.yaml, .claude-plugin/marketplace.json, CATALOG.md | Distribution and discovery |
+| **Runtime** | mcp-skills-server.mjs, otel-skill-instrumentation.mjs | Execution as MCP tools and traces |
+| **Governance** | skill-evolver.mjs, audit-trail.mjs | Evidence-gated evolution and auditing |
+| **Platform** | bin/skills-quirk.js, site/, .claude-plugin/ | NPX CLI, discovery site, and plugins |
 
-## 5. Flujo de adopción
+## 5. Adoption flow
 
-Después de copiar los archivos, el repositorio objetivo debe pasar por el flujo de adopción:
+After copying the files, the target repository must go through the adoption flow:
 
 ```mermaid
 flowchart TD
@@ -139,20 +139,20 @@ flowchart TD
     E --> F[Start normal work]
 ```
 
-Pasos del flujo:
+Flow steps:
 
-1. **Copiar o sincronizar** los archivos del bundle (`.agents/skills/`, `.claude/skills/`, `docs/agents/`, `.agents/adr/README.md`, `CONTEXT.md`, `skills-lock.json`, `skills.json`, `.env.template`) en el repositorio objetivo.
-2. **Ejecutar `setup-quirk-skills`** una vez en el repositorio objetivo.
-3. **Configurar** `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md` y `docs/agents/domain.md` con el tracker y dominio reales del proyecto.
-4. **Actualizar `CONTEXT.md`** con vocabulario específico del repositorio. No copiar vocabulario de dominio de otro repositorio.
-5. **Ejecutar validación** para confirmar que el bundle está correctamente instalado.
-6. **Iniciar el trabajo normal** a través de `ask-to` para routing ambiguo o el flujo canónico para un work-item reclamado.
+1. **Copy or synchronize** the bundle files (.agents/skills/, .claude/skills/, docs/agents/, .agents/adr/README.md, CONTEXT.md, skills-lock.json, skills.json, .env.template) into the target repository.
+2. **Run setup-quirk-skills** once in the target repository.
+3. **Configure** docs/agents/issue-tracker.md, docs/agents/triage-labels.md, and docs/agents/domain.md with the project actual tracker and domain.
+4. **Update CONTEXT.md** with repository-specific vocabulary. Do not copy domain vocabulary from another repository.
+5. **Run validation** to confirm the bundle is correctly installed.
+6. **Start normal work** through ask-to for ambiguous routing or the canonical flow for a claimed work-item.
 
-## 6. Primera ejecución en el proyecto
+## 6. First execution in the project
 
-Una vez completada la adopción, el repositorio está listo para ejecutar flujos de trabajo. El flujo depende del tipo de tarea:
+Once adoption is complete, the repository is ready to run workflows. The flow depends on the task type:
 
-### 6.1 Flujo estándar de feature
+### 6.1 Standard feature flow
 
 ```mermaid
 flowchart LR
@@ -168,9 +168,9 @@ flowchart LR
     H -->|yes| J[ship-subissue]
 ```
 
-Este flujo aplica para nuevas funcionalidades. El trabajo pasa por planificación, especificación, división en tickets, implementación, apertura de PR, revisión y eventual envío.
+This flow applies to new features. Work goes through planning, specification, division into tickets, implementation, PR opening, review, and eventual shipping.
 
-### 6.2 Flujo de bug fix
+### 6.2 Bug fix flow
 
 ```mermaid
 flowchart LR
@@ -181,9 +181,9 @@ flowchart LR
     E --> F[review-pr]
 ```
 
-Para corrección de errores, se incorpora `diagnosing-bugs` para aislamiento del problema y `tdd` para desarrollo guiado por pruebas.
+For bug fixes, diagnosing-bugs is incorporated for problem isolation and tdd for test-driven development.
 
-### 6.3 Flujo de operaciones
+### 6.3 Operations flow
 
 ```mermaid
 flowchart LR
@@ -192,73 +192,73 @@ flowchart LR
     C --> D[monitoring-alerting]
 ```
 
-Para actividades de release, despliegue y monitoreo, se usa el flujo de operaciones con foco en release management, deployment y observabilidad.
+For release, deployment, and monitoring activities, the operations flow is used with focus on release management, deployment, and observability.
 
-## 7. Reglas de especialización
+## 7. Specialization rules
 
-La especialización del bundle para un repositorio específico se rige por las siguientes reglas:
+Specializing the bundle for a specific repository is governed by the following rules:
 
-- **Mantener los nombres de skills estables** a menos que el repositorio objetivo tenga una razón fuerte para bifurcarlos.
-- **Especializar a través de `CONTEXT.md`**, ADRs, documentación del issue tracker, comandos de validación y skills específicas del stack.
-- **No incrustar** términos de dominio, nombres de rama, números de issue o ejemplos de otro repositorio.
-- **Preservar** `AUTHORSHIP.md`, `docs/agents/quirk-method.md` y `docs/agents/provenance.md` a menos que se esté bifurcando el método intencionalmente.
-- **Agregar skills nuevas** solo cuando el comportamiento sea repetidamente útil y no pueda expresarse limpiamente a través de skills existentes.
-- **Preferir scenario fixtures** bajo `evaluate-skill/scenarios/` antes de cambiar skills de flujo de trabajo centrales.
-- **Tratar las skills `compatibility only`** como transicionales. Mantenerlas solo cuando el alias todavía se usa externamente, y agregar una nota de migración o retiro concreta en provenance antes del próximo release que toque el área circundante.
+- **Keep skill names stable** unless the target repository has a strong reason to fork them.
+- **Specialize through CONTEXT.md**, ADRs, issue tracker documentation, validation commands, and stack-specific skills.
+- **Do not embed** domain terms, branch names, issue numbers, or examples from another repository.
+- **Preserve** AUTHORSHIP.md, docs/agents/quirk-method.md, and docs/agents/provenance.md unless intentionally forking the method.
+- **Add new skills** only when the behavior is repeatedly useful and cannot be cleanly expressed through existing skills.
+- **Prefer scenario fixtures** under evaluate-skill/scenarios/ before changing central workflow skills.
+- **Treat compatibility-only skills** as transitional. Keep them only when the alias is still used externally, and add a concrete migration or retirement note in provenance before the next release touching the surrounding area.
 
-## 8. Checklist de readiness
+## 8. Readiness checklist
 
-Antes de considerar completada la instalación, verifica lo siguiente:
+Before considering installation complete, verify the following:
 
-- [ ] `setup-quirk-skills` ha ejecutado o existen documentos equivalentes.
-- [ ] `.agents/adr/` existe con al menos una ADR que registre una decisión de diseño.
-- [ ] `CONTEXT.md` existe, nombra solo el dominio de este repositorio y referencia `.agents/adr/`.
-- [ ] `docs/agents/issue-tracker.md` refleja el tracker real del proyecto.
-- [ ] `docs/agents/triage-labels.md` coincide con las cadenas de labels reales.
-- [ ] `skills-lock.json` coincide con todos los hashes de `SKILL.md` locales.
-- [ ] `.claude/skills/` tiene un symlink por cada skill canónica.
-- [ ] La evaluación de escenarios pasa.
-- [ ] La auditoría semántica pasa.
-- [ ] Los fixtures de comportamiento pasan.
-- [ ] Cualquier uso real del bundle queda capturado bajo `tooling/case-studies/` cuando cambia el método.
+- [ ] setup-quirk-skills has run or equivalent documents exist.
+- [ ] .agents/adr/ exists with at least one ADR recording a design decision.
+- [ ] CONTEXT.md exists, names only this repository domain, and references .agents/adr/.
+- [ ] docs/agents/issue-tracker.md reflects the project actual tracker.
+- [ ] docs/agents/triage-labels.md matches the actual label strings.
+- [ ] skills-lock.json matches all local SKILL.md hashes.
+- [ ] .claude/skills/ has one symlink per canonical skill.
+- [ ] Scenario evaluation passes.
+- [ ] Semantic audit passes.
+- [ ] Behavioral fixtures pass.
+- [ ] Any real use of the bundle is captured under tooling/case-studies/ when the method changes.
 
-## 9. Cadencia de mantenimiento
+## 9. Maintenance cadence
 
-El bundle requiere validaciones periódicas para mantener su integridad:
+The bundle requires periodic validations to maintain its integrity:
 
-| Verificación | Cuándo ejecutar |
+| Verification | When to run |
 |---|---|
-| `check-all.mjs` | Después de cada edición de skill |
-| `audit-semantics.mjs` | Antes de publicar el bundle |
-| `evaluate-scenarios.mjs` | Después de cambiar routing, templates o skills de flujo de trabajo |
+| check-all.mjs | After each skill edit |
+| audit-semantics.mjs | Before publishing the bundle |
+| evaluate-scenarios.mjs | After changing routing, templates, or workflow skills |
 
-### Validación completa
+### Full validation
 
-Ejecuta desde el directorio raíz del repositorio:
+Run from the repository root directory:
 
 ```bash
 node .agents/skills/platform/check-all.mjs
 ```
 
-Resultado esperado: `status: "pass"`.
+Expected result: status: pass.
 
-El gate completo cubre estructura, salud semántica, 8 fixtures de escenario, 4 fixtures de comportamiento, checks de sintaxis, checks de shell templates y tests de plataforma.
+The full gate covers structure, semantic health, 8 scenario fixtures, 4 behavioral fixtures, syntax checks, shell template checks, and platform tests.
 
-## 10. Pasos post-instalación
+## 10. Post-installation steps
 
-Después de copiar los archivos del bundle, completa los siguientes pasos para preparar el repositorio para el trabajo normal:
+After copying the bundle files, complete the following steps to prepare the repository for normal work:
 
-### 10.1 Ejecutar setup-quirk-skills
+### 10.1 Run setup-quirk-skills
 
 ```bash
 bash scripts/setup-quirk-skills.sh
 ```
 
-Este script configura la estructura inicial del bundle en el repositorio objetivo.
+This script configures the initial bundle structure in the target repository.
 
-### 10.2 Configurar el tracker de issues
+### 10.2 Configure the issue tracker
 
-Edita los siguientes archivos para reflejar la configuración real del proyecto:
+Edit the following files to reflect the project actual configuration:
 
 ```bash
 docs/agents/issue-tracker.md
@@ -266,90 +266,90 @@ docs/agents/triage-labels.md
 docs/agents/domain.md
 ```
 
-- `issue-tracker.md`: define la herramienta de tracking (GitHub Issues, Jira, etc.) y las convenciones de navegación.
-- `triage-labels.md`: documenta las etiquetas de triage usadas por el equipo.
-- `domain.md`: describe la estructura de documentación de dominio del proyecto.
+- issue-tracker.md: defines the tracking tool (GitHub Issues, Jira, etc.) and navigation conventions.
+- triage-labels.md: documents the triage labels used by the team.
+- domain.md: describes the project domain documentation structure.
 
-### 10.3 Actualizar CONTEXT.md
+### 10.3 Update CONTEXT.md
 
-Edita `CONTEXT.md` para incluir el vocabulario específico del repositorio:
+Edit CONTEXT.md to include repository-specific vocabulary:
 
-- Términos de dominio del proyecto.
-- Boundaries y convenciones de naming.
-- Referencias a `.agents/adr/`.
-- Cualquier regla local que deba ser visible para los skills.
+- Project domain terms.
+- Boundaries and naming conventions.
+- References to .agents/adr/.
+- Any local rules that must be visible to skills.
 
-No copies vocabulario de dominio de otro repositorio. Cada proyecto debe tener su propio `CONTEXT.md`.
+Do not copy domain vocabulary from another repository. Each project must have its own CONTEXT.md.
 
-### 10.4 Ejecutar validación
+### 10.4 Run validation
 
 ```bash
 node .agents/skills/platform/check-all.mjs
 ```
 
-Confirma que el resultado es `status: "pass"`.
+Confirm the result is status: pass.
 
-### 10.5 Verificar el flujo de routing
+### 10.5 Verify routing flow
 
-Ejecuta el router de work items antes de cualquier skill de flujo de trabajo cuando pueda haber cambiado la configuración del tracker:
+Run the work-item router before any workflow skill when the tracker configuration may have changed:
 
 ```bash
 node scripts/work-item-router.mjs
 ```
 
-Esto garantiza que el routing use la configuración de tracker actualizada.
+This ensures routing uses the updated tracker configuration.
 
-### 10.6 Comenzar el flujo estándar
+### 10.6 Start the standard flow
 
-Usa `ask-to` para routing ambiguo o el flujo canónico para un work-item reclamado:
+Use ask-to for ambiguous routing or the canonical flow for a claimed work-item:
 
-1. **`ask-to`** — determina qué skill usar.
-2. **`grill-with-docs`** — refina el plan con preguntas y documentación.
-3. **`to-spec`** — publica la especificación.
-4. **`to-tickets`** — divide en tickets trazables.
-5. **`implement`** — implementa cada ticket.
-6. **`publish-open-pr`** — abre el PR.
-7. **`review-pr`** — revisa contra Standards y Spec.
-8. **`review-fix-loop`** — aplica correcciones si hay findings.
-9. **`ship-subissue`** — mergea y cierra el issue cuando la revisión está limpia.
+1. **ask-to** — determines which skill to use.
+2. **grill-with-docs** — refines the plan with questions and documentation.
+3. **to-spec** — publishes the specification.
+4. **to-tickets** — breaks down into traceable tickets.
+5. **implement** — implements each ticket.
+6. **publish-open-pr** — opens the PR.
+7. **review-pr** — reviews against Standards and Spec.
+8. **review-fix-loop** — applies corrections if there are findings.
+9. **ship-subissue** — merges and closes the issue when the review is clean.
 
-## 11. Notas adicionales
+## 11. Additional notes
 
-### Repositorios existentes con ADRs
+### Existing repositories with ADRs
 
-Si el repositorio objetivo ya tiene ADRs y un `CONTEXT.md` establecido, usa el flujo de sincronización en lugar de instalación limpia:
+If the target repository already has ADRs and an established CONTEXT.md, use the synchronization flow instead of a clean install:
 
 ```bash
 node .agents/skills/platform/sync-bundle.mjs /path/to/target-repo
 ```
 
-Para aplicar cambios:
+To apply changes:
 
 ```bash
 node .agents/skills/platform/sync-bundle.mjs /path/to/target-repo --write
 ```
 
-### Sincronización con dry-run
+### Dry-run synchronization
 
-Antes de aplicar cambios, ejecuta un dry-run para previsualizar el impacto:
+Before applying changes, run a dry-run to preview the impact:
 
 ```bash
 node .agents/skills/platform/sync-bundle.mjs /path/to/target-repo
 ```
 
-Esto muestra qué archivos cambiarían sin modificarlos.
+This shows which files would change without modifying them.
 
-## 12. Recursos
+## 12. Resources
 
-| Recurso | Ubicación |
+| Resource | Location |
 |---|---|
-| **Guía de adopción** | `docs/agents/adoption-guide.md` |
-| **Arquitectura del bundle** | `docs/wiki/Architecture.md` |
-| **Método quirk** | `docs/wiki/Method.md` |
-| **Gobernanza** | `docs/wiki/Governance.md` |
-| **Catálogo de skills** | `docs/agents/skill-inventory.md` |
-| **Mapa de skills** | `docs/agents/skills-map.md` |
-| **Provenance** | `docs/agents/provenance.md` |
-| **Issue tracker** | `docs/agents/issue-tracker.md` |
-| **Triage labels** | `docs/agents/triage-labels.md` |
-| **Dominio** | `docs/agents/domain.md` |
+| **Adoption guide** | docs/agents/adoption-guide.md |
+| **Bundle architecture** | docs/wiki/Architecture.md |
+| **quirk method** | docs/wiki/Method.md |
+| **Governance** | docs/wiki/Governance.md |
+| **Skills catalog** | docs/agents/skill-inventory.md |
+| **Skills map** | docs/agents/skills-map.md |
+| **Provenance** | docs/agents/provenance.md |
+| **Issue tracker** | docs/agents/issue-tracker.md |
+| **Triage labels** | docs/agents/triage-labels.md |
+| **Domain** | docs/agents/domain.md

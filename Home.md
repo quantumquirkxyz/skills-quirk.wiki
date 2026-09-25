@@ -4,71 +4,71 @@
 
 ---
 
-## Navegación
+## Navigation
 
-| Página | Descripción |
+| Page | Description |
 |---|---|
-| [Home](Home.md) | Página principal del wiki |
-| [Method](Method.md) | El método quirk: principios, vocabulario y flujo canónico |
-| [Skills-Catalog](Skills-Catalog.md) | Catálogo completo de skills por categoría |
-| [Installation](Installation.md) | Guía de instalación y sincronización |
-| [Architecture](Architecture.md) | Visión general de la arquitectura del bundle |
-| [Governance](Governance.md) | Lifecycle, auditoría y gates de calidad |
-| [FAQ](FAQ.md) | Preguntas frecuentes |
+| [Home](Home.md) | Main wiki page |
+| [Method](Method.md) | The quirk method: principles, vocabulary and canonical flow |
+| [Skills-Catalog](Skills-Catalog.md) | Complete catalog of skills by category |
+| [Installation](Installation.md) | Installation and synchronization guide |
+| [Architecture](Architecture.md) | Overview of bundle architecture |
+| [Governance](Governance.md) | Lifecycle, auditing and quality gates |
+| [FAQ](FAQ.md) | Frequently asked questions |
 
 ---
 
-## Bienvenida
+## Welcome
 
-`quirk Skills` es un sistema de flujo de trabajo portable para mover el trabajo de software desde la intención hasta la entrega validada. Está diseñado para repositorios donde el trabajo debe pasar de una intención ambigua a una entrega revisada sin perder contexto, ampliar el alcance ni ocultar riesgos.
+`quirk Skills` is a portable workflow system for moving software work from intent to validated delivery. It is designed for repositories where work must move from ambiguous intent to reviewed delivery without losing context, expanding scope, or hiding risks.
 
-El bundle contiene **189 skills canónicas** distribuidas en categorías como backend, frontend, DevOps, IA/ML, ciberseguridad, física, matemáticas, finanzas, cuantitativo, Web3 y más. Sigue el `quirk` method: clarificar antes de construir, preservar contexto, dividir el trabajo en slices reclamables, revisar contra los ejes Standards y Spec por separado, reparar con un plan explícito, y hacer merge solo con evidencia limpia.
+The bundle contains **189 canonical skills** distributed across categories such as backend, frontend, DevOps, AI/ML, cybersecurity, physics, mathematics, finance, quantitative, Web3 and more. It follows the `quirk` method: clarify before building, preserve context, split work into claimable slices, review against Standards and Spec axes separately, repair with an explicit plan, and merge only with clean evidence.
 
 ---
 
-## ¿Qué es quirk Skills?
+## What is quirk Skills?
 
-`quirk Skills` es un **sistema de workflow portable** para el desarrollo de software asistido por agentes. Se instala en cualquier repositorio y se especializa a través de `CONTEXT.md`, ADRs, configuración del issue tracker y skills específicas del stack.
+`quirk Skills` is a **portable workflow system** for agent-assisted software development. It installs in any repository and specializes through `CONTEXT.md`, ADRs, issue tracker configuration, and stack-specific skills.
 
-### Definición
+### Definition
 
-Un **skill** es una unidad de instrucción especializada empaquetada como un archivo `SKILL.md` con un lockfile canónico (`skills-lock.json`). Cada skill encapsula conocimiento, flujos de trabajo y artefactos para una tarea o dominio específico.
+A **skill** is a unit of specialized instruction packaged as a `SKILL.md` file with a canonical lockfile (`skills-lock.json`). Each skill encapsulates knowledge, workflows, and artifacts for a specific task or domain.
 
-### Propósito
+### Purpose
 
-- **Reducir la deriva contextual** entre sesiones de agente.
-- **Hacer el workflow explícito** y reproducible.
-- **Separar la especialización** del método de la especialización del dominio.
-- **Permitir la instalación** en cualquier repo con mínima fricción.
+- **Reduce contextual drift** between agent sessions.
+- **Make workflow explicit** and reproducible.
+- **Separate method specialization** from domain specialization.
+- **Enable installation** in any repo with minimal friction.
 
-### Características clave
+### Key features
 
-| Característica | Descripción |
+| Feature | Description |
 |---|---|
-| **Skills canónicas** | 189 skills en `.agents/skills/` con lockfile de hashes SHA-256 |
-| **Vista de compatibilidad** | Symlinks en `.claude/skills/` para consumidores que esperan ese layout |
-| **Vocabulario local** | `CONTEXT.md` define términos de dominio específicos del repo |
-| **Método explícito** | Flujo clarificar → preservar → dividir → revisar → reparar → enviar |
-| **Artefactos duraderos** | Specs, tickets, PR bodies, planes de revisión y handoffs |
-| **Validación automatizada** | `check-all.mjs` ejecuta 8 escenarios y 4 fixtures de comportamiento |
-| **Instalación portable** | Scripts de sync para greenfield y repos existentes |
+| **Canonical skills** | 189 skills in `.agents/skills/` with SHA-256 hash lockfile |
+| **Compatibility view** | Symlinks in `.claude/skills/` for consumers expecting that layout |
+| **Local vocabulary** | `CONTEXT.md` defines repo-specific domain terms |
+| **Explicit method** | Flow: clarify → preserve → split → review → repair → send |
+| **Durable artifacts** | Specs, tickets, PR bodies, review plans and handoffs |
+| **Automated validation** | `check-all.mjs` runs 8 scenarios and 4 behavioral fixtures |
+| **Portable installation** | Sync scripts for greenfield and existing repos |
 
 ---
 
-## El quirk Method
+## The quirk Method
 
-El `quirk` method prescribe un flujo de trabajo en **6 etapas**:
+The `quirk` method prescribes a **6-stage** workflow:
 
-| Etapa | Skill(s) | Acción |
+| Stage | Skill(s) | Action |
 |---|---|---|
-| **1. Clarificar** | `setup-quirk-skills` → `ask-to` → `grill-with-docs` | Entender el problema antes de construir |
-| **2. Preservar contexto** | `context-pack`, `context-engine` | Empaquetar lecturas frescas y procedencia para el siguiente skill |
-| **3. Dividir en slices** | `to-spec` → `to-tickets` | Romper el trabajo en tickets estrechos, completos y reclamables |
-| **4. Revisar** | `review-pr` | Medir contra Standards y Spec por separado |
-| **5. Reparar** | `plan-review-fixes` → `implement-review-fixes` | Planificar y ejecutar correcciones explícitas |
-| **6. Enviar** | `ship-subissue` | Merge y cierre solo con evidencia limpia |
+| **1. Clarify** | `setup-quirk-skills` → `ask-to` → `grill-with-docs` | Understand the problem before building |
+| **2. Preserve context** | `context-pack`, `context-engine` | Package fresh reads and provenance for the next skill |
+| **3. Split into slices** | `to-spec` → `to-tickets` | Break work into narrow, complete, claimable tickets |
+| **4. Review** | `review-pr` | Measure against Standards and Spec separately |
+| **5. Repair** | `plan-review-fixes` → `implement-review-fixes` | Plan and execute explicit fixes |
+| **6. Send** | `ship-subissue` | Merge and close only with clean evidence |
 
-### Flujo canónico
+### Canonical flow
 
 ```mermaid
 flowchart TD
@@ -85,7 +85,7 @@ flowchart TD
     I -->|no| K[ship-subissue]
 ```
 
-### Principios rectores
+### Guiding principles
 
 ```mermaid
 mindmap
@@ -100,62 +100,62 @@ mindmap
         Fallar cerrado ante incertidumbre
 ```
 
-- **Contexto antes de acción.** Construye un context pack fresco antes de trabajar en tareas amplias. Prefiere documentos del repo, ADRs, estado del issue tracker y evidencia directa del código sobre la memoria.
-- **Preguntas antes de compromisos.** Usa `grill` o `grill-with-docs` cuando el trabajo sea ambiguo. Las decisiones se toman con el usuario, no se adivinan.
-- **Artefactos sobre vibes.** Las especificaciones, tickets, cuerpos de PR, planes de revisión, notas de implementación, ADRs y handoffs deben ser lo suficientemente duraderos como para que otro agente los consuma después.
-- **Slices verticales sobre dumps horizontales.** Los tickets deben ser rutas estrechas y completas a través de comportamiento, validación y entrega.
-- **Medición antes de reparación.** `review-pr` mide Standards y Spec por separado. `plan-review-fixes` planifica. `implement-review-fixes` ejecuta. `ship-subissue` envía.
-- **Estado de rama antes de reparación.** Si una rama de PR está en conflicto, resuelve ese problema de estado de rama primero con `resolving-merge-conflicts`, luego vuelve a la revisión y reparación.
-- **Especialización local del repo.** Cada proyecto posee su propio lenguaje de dominio, configuración del tracker, comandos y límites de riesgo.
-- **Fallar cerrado ante incertidumbre.** Puntos fijos faltantes, planes obsoletos, trazabilidad de issues poco clara, bloqueadores sin resolver y validaciones omitidas deben ser visibilizados.
+- **Context before action.** Build a fresh context pack before working on broad tasks. Prefer repo documents, ADRs, issue tracker status, and direct code evidence over memory.
+- **Questions before commitments.** Use `grill` or `grill-with-docs` when work is ambiguous. Decisions are made with the user, not guessed.
+- **Artifacts over vibes.** Specifications, tickets, PR bodies, review plans, implementation notes, ADRs, and handoffs must be durable enough for another agent to consume afterward.
+- **Vertical slices over horizontal dumps.** Tickets should be narrow, complete paths through behavior, validation, and delivery.
+- **Measurement before repair.** `review-pr` measures Standards and Spec separately. `plan-review-fixes` plans. `implement-review-fixes` executes. `ship-subissue` sends.
+- **Branch state before repair.** If a PR branch is in conflict, resolve that branch state issue first with `resolving-merge-conflicts`, then return to review and repair.
+- **Repo-local specialization.** Each project owns its domain language, tracker configuration, commands, and risk boundaries.
+- **Fail closed under uncertainty.** Missing fixed points, stale plans, unclear issue traceability, unresolved blockers, and skipped validations must be surfaced.
 
-### Vocabulario esencial
+### Essential vocabulary
 
-| Término | Significado |
+| Term | Meaning |
 |---|---|
-| **Context pack** | Conjunto acotado de lecturas frescas y procedencia para el siguiente skill |
-| **Lenguaje de dominio** | Términos elegidos por el proyecto, registrados en `CONTEXT.md` y ADRs |
-| **Seam** | Límite público donde el diseño, la implementación, las pruebas o las operaciones se vuelven explícitas |
-| **Tracer bullet** | Ticket que hace funcionar un comportamiento end-to-end estrecho |
-| **Frontier** | Tickets que están desbloqueados y son reclamables ahora |
-| **Review axis** | Dimensión de revisión independiente: Standards o Spec |
-| **Repair plan** | Comentario duradero en PR que convierte hallazgos en correcciones acotadas y validadas |
-| **Ship state** | Revisión limpia, validación conocida, trabajo vinculado listo para merge |
-| **Agent Canvas** | Workspace/session control skill (`agent-canvas`) para persistencia multi-agente y continuidad cross-device |
-| **Context Engine** | Dynamic context retrieval (`context-engine`) via RAG desde issues, docs y traces |
-| **Subagent Swarm** | Coordinated sub-agent roles (`subagent-swarm`) con handoff contracts explícitos |
-| **Work Item Router** | Routing script (`work-item-router.mjs`) que mapea descripciones a skills apropiadas |
+| **Context pack** | Bounded set of fresh reads and provenance for the next skill |
+| **Domain language** | Terms chosen by the project, recorded in `CONTEXT.md` and ADRs |
+| **Seam** | Public boundary where design, implementation, testing, or operations become explicit |
+| **Tracer bullet** | Ticket that makes a narrow end-to-end behavior work |
+| **Frontier** | Tickets that are unblocked and claimable now |
+| **Review axis** | Independent review dimension: Standards or Spec |
+| **Repair plan** | Durable PR comment that converts findings into scoped, validated fixes |
+| **Ship state** | Clean review, known validation, linked work ready for merge |
+| **Agent Canvas** | Workspace/session control skill (`agent-canvas`) for multi-agent persistence and cross-device continuity |
+| **Context Engine** | Dynamic context retrieval (`context-engine`) via RAG from issues, docs and traces |
+| **Subagent Swarm** | Coordinated sub-agent roles (`subagent-swarm`) with explicit handoff contracts |
+| **Work Item Router** | Routing script (`work-item-router.mjs`) that maps descriptions to appropriate skills |
 
 ---
 
-## Números clave
+## Key numbers
 
-| Métrica | Valor |
+| Metric | Value |
 |---|---|
-| **Skills canónicas** | 189 |
-| **Categorías principales** | 20+ (backend, frontend, DevOps, AI/ML, ciberseguridad, física, matemáticas, finanzas, cuantitativo, Web3, UX, etc.) |
-| **Skills estables** | Mayoría del bundle (ver `docs/agents/skill-inventory.md`) |
-| **Skills experimentales** | Sandbox de nuevas skills bajo evaluación |
-| **Escenarios de validación** | 8 fixtures de escenario |
-| **Fixtures de comportamiento** | 4 fixtures de comportamiento |
-| **Checks de gate local** | `check-all.mjs` cubre estructura, semántica, escenarios, fixtures, sintaxis |
-| **Trust tiers** | 1-4 (básico a crítico) |
-| **Niveles de riesgo** | low / medium / high |
+| **Canonical skills** | 189 |
+| **Main categories** | 20+ (backend, frontend, DevOps, AI/ML, cybersecurity, physics, mathematics, finance, quantitative, Web3, UX, etc.) |
+| **Stable skills** | Majority of bundle (see `docs/agents/skill-inventory.md`) |
+| **Experimental skills** | Sandbox of new skills under evaluation |
+| **Validation scenarios** | 8 scenario fixtures |
+| **Behavioral fixtures** | 4 behavioral fixtures |
+| **Local gate checks** | `check-all.mjs` covers structure, semantics, scenarios, fixtures, syntax |
+| **Trust tiers** | 1-4 (basic to critical) |
+| **Risk levels** | low / medium / high |
 
-### Skills por trust tier
+### Skills by trust tier
 
-| Tier | Nivel de confianza | Descripción |
+| Tier | Trust level | Description |
 |---|---|---|
-| **1** | Básico | Skills de lectura, bajo riesgo |
-| **2** | Estándar | Skills con side-effects moderados |
-| **3** | Alto | Skills que mutan estado (implement, plan-review-fixes, etc.) |
-| **4** | Crítico | Skills que envían y cierran trabajo (`ship-subissue`) |
+| **1** | Basic | Read-only skills, low risk |
+| **2** | Standard | Skills with moderate side-effects |
+| **3** | High | Skills that mutate state (`implement`, `plan-review-fixes`, etc.) |
+| **4** | Critical | Skills that send and close work (`ship-subissue`) |
 
 ---
 
-## Arquitectura del bundle
+## Bundle architecture
 
-El bundle se organiza en **capas**:
+The bundle is organized in **layers**:
 
 ```mermaid
 flowchart TD
@@ -182,20 +182,20 @@ flowchart TD
     S --> T[monitoring-alerting]
 ```
 
-### Capas del sistema
+### System layers
 
-| Capa | Componentes | Propósito |
+| Layer | Components | Purpose |
 |---|---|---|
-| **Skills** | `.agents/skills/`, `.claude/skills/`, `skills-lock.json` | Definiciones canónicas y vista de compatibilidad |
-| **Método** | `CONTEXT.md`, `docs/agents/` | Vocabulario local, ADRs, guías de adopción |
-| **Ejecución** | `check-all.mjs`, `sync-bundle.mjs`, `work-item-router.mjs` | Validación, sincronización y routing |
-| **Calidad** | `quality-scorer.mjs`, `security-scanner.mjs`, `dependency-graph.mjs` | Scoring, seguridad y análisis de dependencias |
-| **Registry** | `registry.yaml`, `.claude-plugin/marketplace.json`, `CATALOG.md` | Distribución y descubrimiento |
-| **Runtime** | `mcp-skills-server.mjs`, `otel-skill-instrumentation.mjs` | Ejecución como MCP tools y traces |
-| **Governance** | `skill-evolver.mjs`, `audit-trail.mjs` | Evolución gated por evidencia y auditoría |
-| **Plataforma** | `bin/skills-quirk.js`, `site/`, `.claude-plugin/` | CLI NPX, sitio de descubrimiento y plugins |
+| **Skills** | `.agents/skills/`, `.claude/skills/`, `skills-lock.json` | Canonical definitions and compatibility view |
+| **Method** | `CONTEXT.md`, `docs/agents/` | Local vocabulary, ADRs, adoption guides |
+| **Execution** | `check-all.mjs`, `sync-bundle.mjs`, `work-item-router.mjs` | Validation, synchronization and routing |
+| **Quality** | `quality-scorer.mjs`, `security-scanner.mjs`, `dependency-graph.mjs` | Scoring, security and dependency analysis |
+| **Registry** | `registry.yaml`, `.claude-plugin/marketplace.json`, `CATALOG.md` | Distribution and discovery |
+| **Runtime** | `mcp-skills-server.mjs`, `otel-skill-instrumentation.mjs` | Execution as MCP tools and traces |
+| **Governance** | `skill-evolver.mjs`, `audit-trail.mjs` | Evidence-gated evolution and auditing |
+| **Platform** | `bin/skills-quirk.js`, `site/`, `.claude-plugin/` | NPX CLI, discovery site and plugins |
 
-### Diagrama de arquitectura de skills
+### Skills architecture diagram
 
 ```mermaid
 flowchart LR
@@ -212,15 +212,15 @@ flowchart LR
 
 ---
 
-## Instalación rápida
+## Quick installation
 
-### Opción 1: Instalador one-liner
+### Option 1: One-liner installer
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/quantumquirkxyz/skills-quirk/main/scripts/install-quirk-skills.sh | bash
 ```
 
-### Opción 2: Desde un checkout local
+### Option 2: From a local checkout
 
 ```bash
 git clone https://github.com/quantumquirkxyz/skills-quirk.git
@@ -228,10 +228,10 @@ cd skills-quirk
 bash scripts/install-quirk-skills.sh
 ```
 
-### Opción 3: Copia manual
+### Option 3: Manual copy
 
 ```bash
-# Desde un repo existente con el bundle
+# From an existing repo with the bundle
 cp -r .agents/skills /path/to/target-repo/.agents/skills
 cp -r .claude/skills /path/to/target-repo/.claude/skills
 cp skills-lock.json /path/to/target-repo/skills-lock.json
@@ -239,21 +239,21 @@ cp CONTEXT.md /path/to/target-repo/CONTEXT.md
 cp -r docs/agents /path/to/target-repo/docs/agents
 ```
 
-### Validación
+### Validation
 
 ```bash
 node .agents/skills/platform/check-all.mjs
 ```
 
-Resultado esperado: `status: "pass"`.
+Expected result: `status: "pass"`.
 
-### Sincronización con dry-run
+### Dry-run synchronization
 
 ```bash
 node .agents/skills/platform/sync-bundle.mjs /path/to/target-repo
 ```
 
-### Sincronización con aplicación
+### Synchronization with apply
 
 ```bash
 node .agents/skills/platform/sync-bundle.mjs /path/to/target-repo --write
@@ -261,15 +261,15 @@ node .agents/skills/platform/sync-bundle.mjs /path/to/target-repo --write
 
 ---
 
-## Primeros pasos después de la instalación
+## First steps after installation
 
-1. **Ejecuta `setup-quirk-skills`** en el repo objetivo.
-2. **Configura `docs/agents/issue-tracker.md`**, `docs/agents/triage-labels.md` y `docs/agents/domain.md` para el tracker y dominio reales del proyecto.
-3. **Actualiza `CONTEXT.md`** con el vocabulario específico del repositorio. No copies vocabulario de dominio de otro repo.
-4. **Ejecuta `work-item-router`** antes de cualquier skill de flujo de trabajo cuando pueda haber cambiado la configuración del tracker.
-5. **Empieza el flujo estándar** con `ask-to` para routing ambiguo o directamente con el flujo de feature canónico.
+1. **Run `setup-quirk-skills`** in the target repo.
+2. **Configure `docs/agents/issue-tracker.md`**, `docs/agents/triage-labels.md` and `docs/agents/domain.md` for the project's real tracker and domain.
+3. **Update `CONTEXT.md`** with repository-specific vocabulary. Do not copy domain vocabulary from another repo.
+4. **Run `work-item-router`** before any workflow skill when tracker configuration may have changed.
+5. **Start the standard flow** with `ask-to` for ambiguous routing or directly with the canonical feature flow.
 
-### Flujo estándar de feature
+### Standard feature flow
 
 ```mermaid
 flowchart LR
@@ -285,7 +285,7 @@ flowchart LR
     H -->|sí| J[ship-subissue]
 ```
 
-### Flujo de bug fix
+### Bug fix flow
 
 ```mermaid
 flowchart LR
@@ -296,7 +296,7 @@ flowchart LR
     E --> F[review-pr]
 ```
 
-### Flujo de operaciones
+### Operations flow
 
 ```mermaid
 flowchart LR
@@ -307,9 +307,9 @@ flowchart LR
 
 ---
 
-## Stack soportado
+## Supported stack
 
-| Stack | Skills principales |
+| Stack | Main skills |
 |---|---|
 | **React** | `react`, `frontend-design`, `testing`, `tdd` |
 | **Next.js** | `nextjs`, `vercel`, `api-design`, `observability` |
@@ -319,52 +319,52 @@ flowchart LR
 | **Kubernetes** | `devops-k8s-orchestration`, `observability`, `secret-management` |
 | **Terraform** | `devops-terraform-iac`, `cost-optimization` |
 | **Python / ML** | `ai-ml-pipeline`, `ai-model-evaluation`, `mlops`, `rag-pipeline` |
-| **Seguridad** | `sec-threat-modeling`, `sec-security-audit`, `sec-privacy-engineering`, `zero-trust` |
+| **Security** | `sec-threat-modeling`, `sec-security-audit`, `sec-privacy-engineering`, `zero-trust` |
 | **Web3** | `web3-smart-contracts`, `web3-tokenomics`, `web3-l2-scaling`, `web3-governance` |
 
 ---
 
 ## Quality bar
 
-Un artefacto quirk es aceptable cuando responde:
+A quirk artifact is acceptable when it answers:
 
-| Pregunta | Por qué importa |
+| Question | Why it matters |
 |---|---|
-| ¿Cuál es la fuente de verdad? | Previene deriva y duplicación |
-| ¿Qué está en alcance? | Mantiene los slices estrechos y reclamables |
-| ¿Qué está explícitamente fuera de alcance? | Visibiliza riesgo temprano |
-| ¿Quién o qué consume este artefacto después? | Hace los handoffs duraderos |
-| ¿Qué evidencia prueba que está hecho? | Permite revisión y envío limpios |
-| ¿Qué riesgo permanece? | Preserva la incertidumbre para el siguiente paso |
+| What is the source of truth? | Prevents drift and duplication |
+| What is in scope? | Keeps slices narrow and claimable |
+| What is explicitly out of scope? | Surfaces risk early |
+| Who or what consumes this artifact afterward? | Makes handoffs durable |
+| What evidence proves it is done? | Enables clean review and sending |
+| What risk remains? | Preserves uncertainty for the next step |
 
-Si un artefacto no puede responder esas preguntas, mejora el artefacto antes de enrutarlo río abajo.
+If an artifact cannot answer these questions, improve the artifact before routing it downstream.
 
 ---
 
-## Recursos adicionales
+## Additional resources
 
-| Recurso | Ubicación |
+| Resource | Location |
 |---|---|
-| **Método completo** | [docs/wiki/Method.md](Method.md) |
-| **Catálogo de skills** | [docs/agents/skill-inventory.md](../agents/skill-inventory.md) |
-| **Mapa de skills** | [docs/agents/skills-map.md](../agents/skills-map.md) |
-| **Guía de adopción** | [docs/agents/adoption-guide.md](../agents/adoption-guide.md) |
+| **Full method** | [docs/wiki/Method.md](Method.md) |
+| **Skills catalog** | [docs/agents/skill-inventory.md](../agents/skill-inventory.md) |
+| **Skills map** | [docs/agents/skills-map.md](../agents/skills-map.md) |
+| **Adoption guide** | [docs/agents/adoption-guide.md](../agents/adoption-guide.md) |
 | **Issue tracker** | [docs/agents/issue-tracker.md](../agents/issue-tracker.md) |
 | **Triage labels** | [docs/agents/triage-labels.md](../agents/triage-labels.md) |
-| **Dominio** | [docs/agents/domain.md](../agents/domain.md) |
+| **Domain** | [docs/agents/domain.md](../agents/domain.md) |
 | **Provenance** | [docs/agents/provenance.md](../agents/provenance.md) |
-| **README del repo** | [../README.md](../README.md) |
+| **Repo README** | [../README.md](../README.md) |
 
 ---
 
-## Contribuir
+## Contribute
 
-Este wiki forma parte del bundle `quirk Skills`. Para contribuir:
+This wiki is part of the `quirk Skills` bundle. To contribute:
 
-1. Sigue el [guía de estilo de skills](../agents/skill-style-guide.md).
-2. Ejecuta `node .agents/skills/platform/check-all.mjs` después de cada cambio.
-3. Actualiza `docs/wiki/Home.md` si agregas una nueva página al wiki.
-4. Registra cambios de diseño en `docs/adr/`.
+1. Follow the [skills style guide](../agents/skill-style-guide.md).
+2. Run `node .agents/skills/platform/check-all.mjs` after each change.
+3. Update `docs/wiki/Home.md` if you add a new page to the wiki.
+4. Record design changes in `docs/adr/`.
 
 ---
 

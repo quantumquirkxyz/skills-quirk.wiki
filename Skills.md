@@ -1,22 +1,22 @@
-# Skills — Documentación del repositorio quirk Skills
+# Skills — Repository documentation for quirk Skills
 
-Este documento describe el sistema de **quirk Skills**: qué es un skill, cómo está estructurado el bundle, cómo se organizan las 189 habilidades canónicas, cómo se diferencian de la vista de compatibilidad, y cómo evolucionan desde el sandbox hasta la rama principal.
+This document describes the **quirk Skills** system: what a skill is, how the bundle is structured, how the 189 canonical skills are organized, how they differ from the compatibility view, and how they evolve from the sandbox to the main branch.
 
-> **Nota:** Los nombres de skills y fragmentos de código se mantienen en inglés. Todo el texto explicativo está en español.
+> **Note:** Skill names and code snippets remain in English. All explanatory text is in English.
 
 ---
 
-## 1. Visión general del bundle
+## 1. Bundle overview
 
-El repositorio `skills-quirk` contiene el **canonical quirk Skills bundle** ubicado en `.agents/skills/`. Cada skill es una carpeta autocontenida con un archivo `SKILL.md` como entrada principal y, cuando aplica, referencias auxiliares, plantillas y fixtures.
+The `skills-quirk` repository contains the **canonical quirk Skills bundle** located in `.agents/skills/`. Each skill is a self-contained folder with a `SKILL.md` file as the main entry point and, where applicable, auxiliary references, templates, and fixtures.
 
-**Datos clave:**
-- **189 skills canónicos** organizados en dominios y categorías.
-- Cada skill canónico cuenta con un **flat alias** en `.claude/skills/` para compatibilidad con consumidores que esperan esa disposición.
-- El inventario se valida mediante `check-all.mjs`, `validate-skills.mjs`, `audit-semantics.mjs` y `evaluate-scenarios.mjs`.
-- El método que gobierna el flujo se denomina **quirk Method** y prioriza contexto antes de acción, preguntas antes de compromisos y artefactos duraderos sobre “buenas vibras”.
+**Key data:**
+- **189 canonical skills** organized into domains and categories.
+- Each canonical skill has a **flat alias** in `.claude/skills/` for compatibility with consumers expecting that layout.
+- The inventory is validated via `check-all.mjs`, `validate-skills.mjs`, `audit-semantics.mjs`, and `evaluate-scenarios.mjs`.
+- The method that governs the flow is called the **quirk Method** and prioritizes context before action, questions before commitments, and durable artifacts over "good vibes".
 
-### Flujo canónico
+### Canonical flow
 
 ```mermaid
 flowchart TD
@@ -35,11 +35,11 @@ flowchart TD
 
 ---
 
-## 2. Mapa de skills por categoría
+## 2. Skill map by category
 
-El bundle se distribuye en dominios funcionales. A continuación se presenta un **mapa mental** de alto nivel, seguido de tablas detalladas por categoría.
+The bundle is distributed across functional domains. Below is a high-level **mind map**, followed by detailed tables by category.
 
-### 2.1 Mapa mental
+### 2.1 Mind map
 
 ```mermaid
 mindmap
@@ -202,318 +202,318 @@ mindmap
             pro-market-analysis
 ```
 
-### 2.2 Tabla por categorías
+### 2.2 Table by categories
 
 #### Core flow
 
-| Skill | Propósito |
+| Skill | Purpose |
 |---|---|
-| `ask-to` | Enrutar al siguiente paso adecuado |
-| `grill` / `grilling` / `grill-me` / `grill-with-docs` | Afinar planes mediante entrevista |
-| `project-development` | Evaluar la forma del proyecto y su punto de partida |
-| `context-pack` | Construir un context pack mínimo y fresco |
-| `work-item-router` | Forzar la lectura del índice de gobernanza antes de enrutar |
-| `domain-modeling` | Construir y afinar el modelo de dominio |
-| `codebase-design` | Diseñar módulos profundos y seams |
-| `to-spec` | Convertir una conversación en una spec publicada |
-| `to-tickets` | Descomponer un plan en tickets tracer-bullet |
-| `implement` | Implementar trabajo desde una spec o tickets |
-| `publish-open-pr` | Abrir un PR desde una rama de issue |
-| `issue-operations` | Crear, actualizar, comentar, etiquetar, asignar o cerrar items del issue tracker con evidencia |
-| `pr-operations` | Crear o actualizar PRs, comentarios, etiquetas y solicitudes de revisión con evidencia de validación |
-| `review-pr` | Revisar un PR contra los ejes Standards y Spec |
-| `review-fix-loop` | Orquestar el ciclo de reparación de revisión |
-| `plan-review-fixes` | Convertir hallazgos de revisión en un plan de remediación |
-| `implement-review-fixes` | Aplicar las correcciones planificadas de la revisión |
-| `ship-subissue` | Fusionar un PR limpio y cerrar el issue vinculado |
+| `ask-to` | Route to the next appropriate step |
+| `grill` / `grilling` / `grill-me` / `grill-with-docs` | Refine plans through interview |
+| `project-development` | Evaluate the shape of the project and its starting point |
+| `context-pack` | Build a minimal and fresh context pack |
+| `work-item-router` | Force reading the governance index before routing |
+| `domain-modeling` | Build and refine the domain model |
+| `codebase-design` | Design deep modules and seams |
+| `to-spec` | Convert a conversation into a published spec |
+| `to-tickets` | Decompose a plan into tracer-bullet tickets |
+| `implement` | Implement work from a spec or tickets |
+| `publish-open-pr` | Open a PR from an issue branch |
+| `issue-operations` | Create, update, comment, label, assign, or close issue tracker items with evidence |
+| `pr-operations` | Create or update PRs, comments, labels, and review requests with validation evidence |
+| `review-pr` | Review a PR against the Standards and Spec axes |
+| `review-fix-loop` | Orchestrate the review repair cycle |
+| `plan-review-fixes` | Convert review findings into a remediation plan |
+| `implement-review-fixes` | Apply the planned corrections from the review |
+| `ship-subissue` | Merge a clean PR and close the linked issue |
 
 #### Quality and governance
 
-| Skill | Propósito |
+| Skill | Purpose |
 |---|---|
-| `skill-audit` | Auditar bundle, lockfile y paridad de symlinks |
-| `evaluate-skill` | Evaluar un skill contra escenarios fijos |
-| `lockfile-maintenance` | Reconciliar `skills-lock.json` con los archivos de skills canónicos |
-| `skill-quality-gate` | Ejecutar e interpretar compuertas de schema, semántica, ruteo, placeholder y side-effects |
-| `workflow-fixture-author` | Autorar fixtures deterministas de escenario y comportamiento |
-| `side-effect-auditor` | Auditar declaraciones de side-effect, riesgo, trust tier y dependencias |
-| `knowledge-curator` | Mantener coherentes el contexto y los ADRs |
-| `writing-great-skills` | Vocabulario y principios para escribir skills |
-| `execution-policy` | Decidir si una acción de skill está permitida |
-| `docs-management` | Mantener la documentación alineada con la forma del proyecto |
-| `project-viability` | Evaluar viabilidad, funcionalidad y escalabilidad contra `CONTEXT.md` y ADRs |
-| `triage` | Clasificar issues y PRs en estados duraderos |
-| `make-project` | Crear y configurar GitHub Projects |
-| `setup-quirk-skills` | Configurar el repo para flujos quirk |
+| `skill-audit` | Audit bundle, lockfile, and symlink parity |
+| `evaluate-skill` | Evaluate a skill against fixed scenarios |
+| `lockfile-maintenance` | Reconcile `skills-lock.json` with canonical skill files |
+| `skill-quality-gate` | Execute and interpret schema, semantic, routing, placeholder, and side-effect gates |
+| `workflow-fixture-author` | Author deterministic scenario and behavioral fixtures |
+| `side-effect-auditor` | Audit side-effect, risk, trust tier, and dependency declarations |
+| `knowledge-curator` | Keep context and ADRs coherent |
+| `writing-great-skills` | Vocabulary and principles for writing skills |
+| `execution-policy` | Decide whether a skill action is allowed |
+| `docs-management` | Keep documentation aligned with the project shape |
+| `project-viability` | Evaluate viability, functionality, and scalability against `CONTEXT.md` and ADRs |
+| `triage` | Classify issues and PRs into durable states |
+| `make-project` | Create and configure GitHub Projects |
+| `setup-quirk-skills` | Configure the repo for quirk flows |
 
 #### Platform
 
-| Skill | Propósito |
+| Skill | Purpose |
 |---|---|
-| `frontend-design` | Interfaces frontend de grado producción |
-| `design-system` | Tokens UI reutilizables y componentes |
-| `webapp-testing` | Estrategia de prueba para aplicaciones web |
-| `api-design` | Seam API pequeña y durable |
-| `api-contracts` | Contratos de request/response y versionado |
-| `auth` | Seam de autenticación y autorización |
-| `deployment` | Seam de build, release y rollback |
-| `release-management` | Tren de release y handoff de CI |
-| `observability` | Logs, métricas, traces, SLIs, SLOs, dashboards, alertas, runbooks |
-| `performance` | Latencia, throughput, cuellos de botella, planificación de capacidad |
-| `system-design` | Arquitectura end-to-end, escalado, fiabilidad |
-| `testing` | Estrategia de pruebas y seams |
-| `db-migrations` | Secuenciación segura de cambios de schema |
+| `frontend-design` | Production-grade frontend interfaces |
+| `design-system` | Reusable UI tokens and components |
+| `webapp-testing` | Test strategy for web applications |
+| `api-design` | Small, durable API seam |
+| `api-contracts` | Request/response contracts and versioning |
+| `auth` | Authentication and authorization seam |
+| `deployment` | Build, release, and rollback seam |
+| `release-management` | Release train and CI handoff |
+| `observability` | Logs, metrics, traces, SLIs, SLOs, dashboards, alerts, runbooks |
+| `performance` | Latency, throughput, bottlenecks, capacity planning |
+| `system-design` | End-to-end architecture, scaling, reliability |
+| `testing` | Test strategy and seams |
+| `db-migrations` | Safe sequencing of schema changes |
 
 #### Stack specializations
 
-| Skill | Superficie |
+| Skill | Surface |
 |---|---|
-| `nextjs` | Rutas Next.js, seams server/client |
-| `react` | Estructura de componentes React y estado |
-| `vercel` | Deployment y runtime en Vercel |
-| `postgres` | Schema y queries PostgreSQL |
-| `search` | Indexación y relevancia en búsquedas |
-| `backend-queues` | Jobs en background, colas, reintentos, idempotencia |
-| `mobile` | Restricciones de dispositivo, comportamiento offline |
-| `payments` | Flujos de pago, reconciliación, rollback |
+| `nextjs` | Next.js routes, server/client seams |
+| `react` | React component structure and state |
+| `vercel` | Deployment and runtime on Vercel |
+| `postgres` | PostgreSQL schema and queries |
+| `search` | Indexing and relevance in searches |
+| `backend-queues` | Background jobs, queues, retries, idempotency |
+| `mobile` | Device constraints, offline behavior |
+| `payments` | Payment flows, reconciliation, rollback |
 
 #### Support
 
-| Skill | Propósito |
+| Skill | Purpose |
 |---|---|
-| `artifact-handoff` | Transferir artefactos estructurados entre skills |
-| `handoff` | Compactar una conversación en un documento de handoff |
-| `prototype` | Construir un prototype desechable para responder una pregunta de diseño |
-| `research` | Investigar una pregunta contra fuentes primarias |
-| `tdd` | Desarrollo guiado por pruebas |
-| `diagnosing-bugs` | Loop de diagnóstico para bugs difíciles |
-| `resolving-merge-conflicts` | Resolver estado de rama bloqueado o en conflicto |
-| `capability-router` | Enrutar trabajo por capacidades declaradas |
-| `code-review` | Revisar cambios contra Standards y Spec |
-| `wayfinder` | Planificar trabajo grande como un mapa de tickets de decisión |
-| `writing-great-skills` | Referencia para escribir y editar skills |
+| `artifact-handoff` | Transfer structured artifacts between skills |
+| `handoff` | Compact a conversation into a handoff document |
+| `prototype` | Build a disposable prototype to answer a design question |
+| `research` | Investigate a question against primary sources |
+| `tdd` | Test-driven development |
+| `diagnosing-bugs` | Diagnostic loop for hard bugs |
+| `resolving-merge-conflicts` | Resolve blocked or conflicted branch state |
+| `capability-router` | Route work by declared capabilities |
+| `code-review` | Review changes against Standards and Spec |
+| `wayfinder` | Plan large work as a map of decision tickets |
+| `writing-great-skills` | Reference for writing and editing skills |
 
 #### AI/ML
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `ai-ml-pipeline` | Diseño de pipeline ML (datos, modelo, eval, deploy) |
-| `ai-prompt-engineering` | Diseño de prompts para LLM y evaluación |
-| `ai-model-evaluation` | Métricas, equidad, robustez, explicabilidad |
+| `ai-ml-pipeline` | ML pipeline design (data, model, eval, deploy) |
+| `ai-prompt-engineering` | Prompt design for LLMs and evaluation |
+| `ai-model-evaluation` | Metrics, fairness, robustness, explainability |
 | `ai-time-series-forecasting` | Forecasting (ARIMA, Prophet, LSTM, Transformer) |
 
 #### Security
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `sec-security-audit` | Auditoría de código, dependencias y secretos |
-| `sec-threat-modeling` | Threat modeling STRIDE / ATT&CK |
-| `sec-privacy-engineering` | Diseño de cumplimiento GDPR / CCPA / HIPAA |
-| `sec-cryptography-applied` | Cifrado, firmas, gestión de claves, TLS |
+| `sec-security-audit` | Code, dependency, and secret audit |
+| `sec-threat-modeling` | STRIDE / ATT&CK threat modeling |
+| `sec-privacy-engineering` | GDPR / CCPA / HIPAA compliance design |
+| `sec-cryptography-applied` | Encryption, signatures, key management, TLS |
 
 #### DevOps
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `devops-k8s-orchestration` | Arquitectura y políticas Kubernetes |
-| `devops-ci-cd-pipeline` | Diseño de pipeline CI/CD y rollback |
-| `devops-terraform-iac` | Infraestructura como Código |
-| `devops-feature-flags` | Feature flags, rollouts graduales, kill switches |
+| `devops-k8s-orchestration` | Kubernetes architecture and policies |
+| `devops-ci-cd-pipeline` | CI/CD pipeline design and rollback |
+| `devops-terraform-iac` | Infrastructure as Code |
+| `devops-feature-flags` | Feature flags, gradual rollouts, kill switches |
 
 #### Data Engineering
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `data-etl-pipeline` | Diseño ETL / ELT |
-| `data-warehouse-modeling` | Esquemas star / snowflake / OBT |
-| `data-streaming` | Streaming con Kafka / Kinesis / Flink |
+| `data-etl-pipeline` | ETL / ELT design |
+| `data-warehouse-modeling` | Star / snowflake / OBT schemas |
+| `data-streaming` | Streaming with Kafka / Kinesis / Flink |
 
 #### Product
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `prod-prd-writing` | PRD, historias de usuario, criterios de aceptación |
-| `prod-ab-testing` | Diseño de tests A/B (potencia, métricas, rollback) |
-| `prod-okr-planning` | Ciclos OKR (objetivos, key results, iniciativas) |
+| `prod-prd-writing` | PRD, user stories, acceptance criteria |
+| `prod-ab-testing` | A/B test design (power, metrics, rollback) |
+| `prod-okr-planning` | OKR cycles (objectives, key results, initiatives) |
 
 #### Math
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `math-pure-proofs` | Pruebas de matemática pura (teoría de números, álgebra, análisis) |
-| `math-computational` | Computación numérica / simbólica |
-| `math-optimization` | Optimización (LP, convexa, MIP, combinatoria) |
-| `math-linear-algebra` | Descomposiciones (SVD, eigendecomposición, mínimos cuadrados) |
-| `math-probability-models` | Distribuciones de probabilidad, procesos estocásticos |
-| `math-cryptography` | Primitivas criptográficas y supuestos de dureza |
-| `math-literature-track` | arXiv, MathSciNet, alertas de citación |
-| `math-formal-proof` | Desarrollo de pruebas en Lean / Coq / Isabelle / Agda |
-| `math-computation-reproducible` | SymPy / Mathematica / Magma / Sage / Julia + contenedor |
-| `math-teaching-problem-set` | Diseño de problem sets / exámenes + rúbrica |
-| `math-grant-structure` | Borrado de propuestas NSF / ERC / Simons |
-| `math-presentation-beamer` | Beamer / TikZ / notas del speaker |
-| `math-paper-collaboration` | Colaboración Overleaf / GitHub + paquete arXiv |
+| `math-pure-proofs` | Pure math proofs (number theory, algebra, analysis) |
+| `math-computational` | Numerical / symbolic computation |
+| `math-optimization` | Optimization (LP, convex, MIP, combinatorics) |
+| `math-linear-algebra` | Decompositions (SVD, eigendecomposition, least squares) |
+| `math-probability-models` | Probability distributions, stochastic processes |
+| `math-cryptography` | Cryptographic primitives and hardness assumptions |
+| `math-literature-track` | arXiv, MathSciNet, citation alerts |
+| `math-formal-proof` | Proof development in Lean / Coq / Isabelle / Agda |
+| `math-computation-reproducible` | SymPy / Mathematica / Magma / Sage / Julia + container |
+| `math-teaching-problem-set` | Problem sets / exam design + rubric |
+| `math-grant-structure` | NSF / ERC / Simons proposal drafting |
+| `math-presentation-beamer` | Beamer / TikZ / speaker notes |
+| `math-paper-collaboration` | Overleaf / GitHub collaboration + arXiv package |
 
 #### Physics
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `physics-quantum` | Mecánica cuántica, notación de Dirac, medición |
-| `physics-classical` | Mecánica Newton / Lagrangiana / Hamiltoniana |
-| `physics-thermo` | Termodinámica, ciclos, entropía, transiciones de fase |
-| `physics-astro` | Astrofísica, dinámica estelar, cosmología |
+| `physics-quantum` | Quantum mechanics, Dirac notation, measurement |
+| `physics-classical` | Newtonian / Lagrangian / Hamiltonian mechanics |
+| `physics-thermo` | Thermodynamics, cycles, entropy, phase transitions |
+| `physics-astro` | Astrophysics, stellar dynamics, cosmology |
 | `physics-literature-search` | arXiv hep-th/cond-mat/astro-ph + INSPIRE + ADS |
-| `physics-experimental-notebook` | Cuaderno de lab / datos FAIR / calibración |
-| `physics-simulation-setup` | GEANT4, LAMMPS, VASP, QuTiP en contenedor |
-| `physics-data-analysis-root` | ROOT / pandas / uproot + calibración / errores |
-| `physics-writing-revtex` | Formato RevTeX / APS / IOP / AIP |
-| `physics-talk-design` | Seminario / póster / charla pública |
-| `physics-career-postdoc` | Postdoc / facultad / solicitudes de grant |
-| `physics-reproducibility-archive` | Zenodo DOI + GitHub release + checklist FAIR |
+| `physics-experimental-notebook` | Lab notebook / FAIR data / calibration |
+| `physics-simulation-setup` | GEANT4, LAMMPS, VASP, QuTiP in container |
+| `physics-data-analysis-root` | ROOT / pandas / uproot + calibration / errors |
+| `physics-writing-revtex` | RevTeX / APS / IOP / AIP formatting |
+| `physics-talk-design` | Seminar / poster / public talk |
+| `physics-career-postdoc` | Postdoc / faculty / grant applications |
+| `physics-reproducibility-archive` | Zenodo DOI + GitHub release + FAIR checklist |
 
 #### Quant Finance
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `quant-factors` | Construcción de factores cuantitativos (momentum, value, carry) |
-| `quant-backtest` | Auditoría de backtest (sesgos, costos, out-of-sample) |
-| `quant-derivatives-pricing` | Pricing de opciones / exóticos, Greeks, calibración |
-| `quant-portfolio-opt` | Optimización de portafolio (mean-variance, risk-parity, factor) |
-| `quant-credit-risk` | PD/LGD/EAD, distribución de pérdidas de portafolio, estrés |
-| `quant-market-micro` | Microestructura, costos de ejecución, ejecución óptima |
+| `quant-factors` | Quantitative factor construction (momentum, value, carry) |
+| `quant-backtest` | Backtest audit (biases, costs, out-of-sample) |
+| `quant-derivatives-pricing` | Options / exotics pricing, Greeks, calibration |
+| `quant-portfolio-opt` | Portfolio optimization (mean-variance, risk-parity, factor) |
+| `quant-credit-risk` | PD/LGD/EAD, portfolio loss distribution, stress |
+| `quant-market-micro` | Microstructure, execution costs, optimal execution |
 | `quant-risk-modeling` | VaR / CVaR / drawdown / stress testing |
 
 #### General Finance
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `finance-corporate-val` | Valoración corporativa (DCF, múltiplos, sum-of-parts) |
-| `finance-dcf` | Flujo de caja descontado (forecast, WACC, sensibilidad) |
-| `finance-portfolio-theory` | MPT, CAPM, APT, atribución de desempeño |
+| `finance-corporate-val` | Corporate valuation (DCF, multiples, sum-of-parts) |
+| `finance-dcf` | Discounted cash flow (forecast, WACC, sensitivity) |
+| `finance-portfolio-theory` | MPT, CAPM, APT, performance attribution |
 
 #### Web3
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `web3-smart-contracts` | Diseño de contratos, auditoría de seguridad, gas, upgrade |
-| `web3-tokenomics` | Economía de tokens, emisión, incentivos, gobernanza |
-| `web3-consensus` | Análisis de consenso (PoW, PoS, BFT, finalidad) |
-| `web3-l2-scaling` | Rollups, validiums, DA, throughput / costo |
-| `web3-defi` | AMM, lending, stablecoins, riesgo de composabilidad |
-| `web3-governance` | Gobernanza on-chain / off-chain, votación, ataques |
+| `web3-smart-contracts` | Contract design, security audit, gas, upgrade |
+| `web3-tokenomics` | Token economics, emission, incentives, governance |
+| `web3-consensus` | Consensus analysis (PoW, PoS, BFT, finality) |
+| `web3-l2-scaling` | Rollups, validiums, DA, throughput / cost |
+| `web3-defi` | AMM, lending, stablecoins, composability risk |
+| `web3-governance` | On-chain / off-chain governance, voting, attacks |
 
 #### Database
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `db-relational-design` | Schema, claves, índices, normalización, migraciones |
+| `db-relational-design` | Schema, keys, indexes, normalization, migrations |
 | `db-nosql-modeling` | Document / key-value / wide-column / graph / time-series |
-| `db-query-optimization` | Optimización de queries, índices, planes de ejecución |
+| `db-query-optimization` | Query optimization, indexes, execution plans |
 
 #### CS
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `cs-algorithms` | Diseño de algoritmos, corrección, análisis de complejidad |
-| `cs-complexity-analysis` | Análisis de complejidad algorítmica |
-| `cs-computability` | Decidibilidad, reducciones, reconocibilidad |
-| `cs-data-structures` | Diseño y análisis de estructuras de datos |
+| `cs-algorithms` | Algorithm design, correctness, complexity analysis |
+| `cs-complexity-analysis` | Algorithmic complexity analysis |
+| `cs-computability` | Decidability, reductions, recognizability |
+| `cs-data-structures` | Data structure design and analysis |
 
 #### Documentation
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
 | `docs-adrs` | Architecture Decision Records |
-| `docs-knowledge-base` | Base de conocimiento del repositorio |
-| `docs-technical-writing` | Redacción técnica clara y mantenible |
+| `docs-knowledge-base` | Repository knowledge base |
+| `docs-technical-writing` | Clear and maintainable technical writing |
 
 #### Research
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `research-literature-review` | Revisión sistemática de literatura |
-| `research-data-archiving` | Archivado de datos de investigación |
-| `scientific-hypothesis` | Formulación de hipótesis científicas |
+| `research-literature-review` | Systematic literature review |
+| `research-data-archiving` | Research data archiving |
+| `scientific-hypothesis` | Scientific hypothesis formulation |
 
 #### Professional Research
 
-| Skill | Subcampo |
+| Skill | Subfield |
 |---|---|
-| `pro-market-analysis` | Análisis de mercado profesional (TAM / SAM / SOM) |
+| `pro-market-analysis` | Professional market analysis (TAM / SAM / SOM) |
 
 ---
 
-## 3. Anatomía de un skill canónico
+## 3. Anatomy of a canonical skill
 
-Un **canonical skill** es una carpeta bajo `.agents/skills/` que cumple con una estructura mínima y un contrato de metadata. A continuación se desglosan sus partes.
+A **canonical skill** is a folder under `.agents/skills/` that meets a minimum structure and a metadata contract. Its parts are broken down below.
 
-### 3.1 Estructura de archivos
+### 3.1 File structure
 
 ```text
 .agents/skills/<domain>/<skill-name>/
-├── SKILL.md              # Entry point obligatorio
-├── skills-contract.json  # Contrato de capabilities, inputs, outputs, sideEffects, risk, trustTier, Boundary
-└── references/           # (Opcional) Artefactos auxiliares: plantillas, fixtures, ejemplos
+├── SKILL.md              # Mandatory entry point
+├── skills-contract.json  # Contract of capabilities, inputs, outputs, sideEffects, risk, trustTier, Boundary
+└── references/           # (Optional) Auxiliary artifacts: templates, fixtures, examples
 ```
 
-### 3.2 Frontmatter de `SKILL.md`
+### 3.2 `SKILL.md` frontmatter
 
-Todo `SKILL.md` comienza con un bloque YAML frontmatter:
+Every `SKILL.md` begins with a YAML frontmatter block:
 
 ```yaml
 ---
 name: <skill-name>
-description: <qué hace y cuándo usarlo>
+description: <what it does and when to use it>
 capabilities:
-  - <capacidad 1>
-  - <capacidad 2>
+  - <capability 1>
+  - <capability 2>
 inputs:
-  - <entrada 1>
+  - <input 1>
 outputs:
-  - <salida 1>
+  - <output 1>
 sideEffects:
-  - <efecto secundario>
+  - <side effect>
 stopCondition:
-  - <condición de parada>
+  - <stop condition>
 risk: low | medium | high
 trustTier: 1 | 2 | 3 | 4
-maxIterations: <número o null>
+maxIterations: <number or null>
 ---
 ```
 
-**Reglas clave:**
-- `name` debe coincidir exactamente con el nombre de la carpeta.
-- `description` debe declarar qué hace el skill y cuándo debe invocarse.
-- `risk` no puede ser `low` si el skill escribe código, estado de tracker, ramas, PRs o docs fuera de un ámbito puramente local y explícitamente harmless.
-- `trustTier` debe alinearse con `risk`:
-  - **Tier 1:** solo metadata / ruteo (`ask-to`, `capability-router`).
-  - **Tier 2:** análisis de solo lectura o documentación (`review-pr`, `research`, `domain-modeling`).
-  - **Tier 3:** escritura local supervisada (`implement`, `tdd`, `to-spec`, `plan-review-fixes`).
-  - **Tier 4:** escritura remota autónoma (`publish-open-pr`, `ship-subissue`, `review-fix-loop`).
-- `maxIterations` es obligatorio en cualquier skill cuyo cuerpo contenga un bucle explícito o implícito.
+**Key rules:**
+- `name` must exactly match the folder name.
+- `description` must declare what the skill does and when it should be invoked.
+- `risk` cannot be `low` if the skill writes code, tracker state, branches, PRs, or docs outside a purely local and explicitly harmless scope.
+- `trustTier` must align with `risk`:
+  - **Tier 1:** metadata/routing only (`ask-to`, `capability-router`).
+  - **Tier 2:** read-only analysis or documentation (`review-pr`, `research`, `domain-modeling`).
+  - **Tier 3:** supervised local writing (`implement`, `tdd`, `to-spec`, `plan-review-fixes`).
+  - **Tier 4:** autonomous remote writing (`publish-open-pr`, `ship-subissue`, `review-fix-loop`).
+- `maxIterations` is mandatory in any skill whose body contains an explicit or implicit loop.
 
-### 3.3 Cuerpo del documento
+### 3.3 Document body
 
-El cuerpo de `SKILL.md` debe seguir esta forma:
+The body of `SKILL.md` must follow this form:
 
-1. **Propósito y límite:** qué hace el skill y qué no hace.
-2. **Contrato (Contract):** sección para skills no triviales que describe inputs, outputs y criterios de completitud verificables.
-3. **Pasos ordenados:** solo cuando la secuencia importa.
-4. **Criterios de finalización:** condiciones comprobables que indican que el skill ha terminado.
-5. **Referencias:** detalles específicos de modo o plantillas se empujan a archivos en `references/` para no inflar `SKILL.md`.
+1. **Purpose and boundary:** what the skill does and what it does not do.
+2. **Contract:** section for non-trivial skills that describes inputs, outputs, and verifiable completion criteria.
+3. **Ordered steps:** only when sequence matters.
+4. **Completion criteria:** verifiable conditions indicating the skill has finished.
+5. **References:** mode-specific details or templates are pushed to files in `references/` to avoid bloating `SKILL.md`.
 
-### 3.4 Plantillas y artefactos
+### 3.4 Templates and artifacts
 
-- Las plantillas propiedad de un skill se almacenan dentro del propio skill (generalmente en `references/`).
-- El índice del repositorio actúa como mapa, no como contrato.
-- Los artefactos publicados no deben contener placeholders.
-- Los ejemplos solo se permiten cuando son genéricos o están claramente marcados como ejemplos.
+- Templates owned by a skill are stored within the skill itself (usually in `references/`).
+- The repository index acts as a map, not as a contract.
+- Published artifacts must not contain placeholders.
+- Examples are only allowed when they are generic or clearly marked as examples.
 
 ---
 
-## 4. Vista canónica vs. vista de compatibilidad
+## 4. Canonical view vs. compatibility view
 
-El bundle se almacena en una **ubicación canónica** y se expone a consumidores externos mediante una **vista de compatibilidad**.
+The bundle is stored in a **canonical location** and exposed to external consumers through a **compatibility view**.
 
 ```mermaid
 flowchart LR
@@ -523,34 +523,34 @@ flowchart LR
     E --> A
 ```
 
-### 4.1 Vista canónica
+### 4.1 Canonical view
 
-- **Ruta:** `.agents/skills/<domain>/<skill-name>/SKILL.md`
-- **Propósito:** Es la fuente de verdad real. Contiene el `SKILL.md`, el `skills-contract.json` y cualquier referencia auxiliar.
-- **Inventario:** Se registra en `skills-lock.json`, que incluye el hash de cada `SKILL.md` canónico.
-- **Validación:** El script `check-all.mjs` valida paridad, cobertura de lockfile y semántica.
+- **Path:** `.agents/skills/<domain>/<skill-name>/SKILL.md`
+- **Purpose:** It is the real source of truth. It contains the `SKILL.md`, the `skills-contract.json`, and any auxiliary references.
+- **Inventory:** It is registered in `skills-lock.json`, which includes the hash of each canonical `SKILL.md`.
+- **Validation:** The `check-all.mjs` script validates parity, lockfile coverage, and semantics.
 
-### 4.2 Vista de compatibilidad
+### 4.2 Compatibility view
 
-- **Ruta:** `.claude/skills/<skill-name>` (symlink)
-- **Propósito:** Exponer los skills canónicos a herramientas o agentes que esperan la disposición plana `.claude/skills/`.
-- **Mantenimiento:** Cada symlink apunta directamente a su skill canónico. Cuando un skill se renombra, mueve o elimina, el symlink debe actualizarse en consecuencia.
+- **Path:** `.claude/skills/<skill-name>` (symlink)
+- **Purpose:** Expose canonical skills to tools or agents that expect the flat `.claude/skills/` layout.
+- **Maintenance:** Each symlink points directly to its canonical skill. When a skill is renamed, moved, or deleted, the symlink must be updated accordingly.
 
-### 4.3 Reglas de sincronización
+### 4.3 Synchronization rules
 
-1. Nunca editar un skill a través de `.claude/skills/`. Editar siempre en `.agents/skills/`.
-2. Después de cualquier cambio, ejecutar `check-all.mjs` para confirmar que los symlinks y el lockfile están al día.
-3. Si un skill se elimina del bundle, su symlink de compatibilidad también debe eliminarse.
+1. Never edit a skill through `.claude/skills/`. Always edit in `.agents/skills/`.
+2. After any change, run `check-all.mjs` to confirm that symlinks and the lockfile are up to date.
+3. If a skill is removed from the bundle, its compatibility symlink must also be removed.
 
 ---
 
-## 5. Inventario de skills
+## 5. Skill inventory
 
-A continuación se presenta el inventario completo de los 189 skills canónicos. La tabla incluye nombre, ruta canónica, categoría, madurez y estado.
+Below is the complete inventory of the 189 canonical skills. The table includes name, canonical path, category, maturity, and status.
 
-> **Nota:** La tabla completa se genera a partir de `.agents/skills/` y se valida contra `skills-lock.json`.
+> **Note:** The complete table is generated from `.agents/skills/` and validated against `skills-lock.json`.
 
-| Skill | Ruta canónica | Categoría | Riesgo | Trust Tier | Madurez | Estado |
+| Skill | Canonical path | Category | Risk | Trust Tier | Maturity | Status |
 |---|---|---|---|---|---|---|
 | `accessibility` | `.agents/skills/accessibility/accessibility/SKILL.md` | `accessibility` | `low` | `1` | `stable` | `ok` |
 | `accessibility-design` | `.agents/skills/accessibility/accessibility-design/SKILL.md` | `accessibility` | `low` | `1` | `stable` | `ok` |
@@ -740,18 +740,18 @@ A continuación se presenta el inventario completo de los 189 skills canónicos.
 | `xr-interaction-design` | `.agents/skills/xr/xr-interaction-design/SKILL.md` | `xr` | `low` | `1` | `stable` | `ok` |
 | `xr-performance` | `.agents/skills/xr/xr-performance/SKILL.md` | `xr` | `low` | `1` | `stable` | `ok` |
 
-**Leyenda de estado:**
-- `ok` = el skill canónico y su flat alias se resuelven limpios y la metadata requerida está presente.
-- `metadata sparse` = el skill se resuelve pero tiene metadata intencionalmente antigua o transicional.
-- `needs review` = existen problemas estructurales, de symlink o de metadata.
+**Status legend:**
+- `ok` = the canonical skill and its flat alias resolve cleanly and required metadata is present.
+- `metadata sparse` = the skill resolves but has intentionally old or transitional metadata.
+- `needs review` = there are structural, symlink, or metadata issues.
 
 ---
 
 ## 6. Skill Lab toolkit
 
-El **Skill Lab** es el conjunto de herramientas compartido para crear, validar, explorar y medir skills. Se accede mediante el script `.agents/skills/platform/skill-lab.mjs` y es independiente de dependencias externas.
+The **Skill Lab** is the shared toolkit for creating, validating, exploring, and measuring skills. It is accessed via the `.agents/skills/platform/skill-lab.mjs` script and is independent of external dependencies.
 
-### 6.1 Comandos disponibles
+### 6.1 Available commands
 
 ```bash
 node .agents/skills/platform/skill-lab.mjs template my-skill --domain testing
@@ -765,130 +765,130 @@ node .agents/skills/platform/skill-lab.mjs playground
 node .agents/skills/platform/skill-lab.mjs pr-check --base main
 ```
 
-### 6.2 Skills del toolkit
+### 6.2 Toolkit skills
 
-| Skill | Propósito |
+| Skill | Purpose |
 |---|---|
-| `skill-creator` | Guía para crear skills efectivos |
-| `skill-template-generator` | Generar un skill template interactivo y completo en el sandbox |
-| `skill-testing-framework` | Validar estructura, contratos, dependencias, anti-patrones y ejecución aislada |
-| `skill-dependency-graph` | Construir un grafo de dependencias entre skills |
-| `rule-cataloger` | Extraer y clasificar reglas entre skills por tipo, frecuencia y área de aplicación |
-| `skill-diff-analyzer` | Comparar versiones de skills y explicar impacto en contrato, dependencias y comportamiento |
-| `lockfile-maintenance` | Detectar entradas faltantes, obsoletas, extrañas o con hash incorrecto en `skills-lock.json` |
-| `skill-quality-gate` | Ejecutar e interpretar la compuerta de calidad del bundle |
-| `workflow-fixture-author` | Autorar fixtures deterministas de escenario y comportamiento para skills |
-| `side-effect-auditor` | Auditar side-effects, riesgo, trust tier y dependencias declaradas |
-| `interactive-tutorial-builder` | Generar tutoriales interactivos con objetivos, ejercicios y checkpoints |
-| `skill-performance-metrics` | Resumir duración de ejecución, tasa de éxito y evidencia de ejecución |
-| `integration-playground` | Crear un entorno de fixtures desechable para ejercitar skills contra APIs locales |
-| `contribution-workflow-optimizer` | Inspeccionar skills cambiadas y recomendar mejoras en estándares, docs, tests y ejemplos |
+| `skill-creator` | Guide to creating effective skills |
+| `skill-template-generator` | Generate an interactive and complete skill template in the sandbox |
+| `skill-testing-framework` | Validate structure, contracts, dependencies, anti-patterns, and isolated execution |
+| `skill-dependency-graph` | Build a dependency graph between skills |
+| `rule-cataloger` | Extract and classify rules across skills by type, frequency, and application area |
+| `skill-diff-analyzer` | Compare skill versions and explain impact on contract, dependencies, and behavior |
+| `lockfile-maintenance` | Detect missing, stale, extra, or incorrect-hash entries in `skills-lock.json` |
+| `skill-quality-gate` | Execute and interpret the bundle quality gate |
+| `workflow-fixture-author` | Author deterministic scenario and behavioral fixtures for skills |
+| `side-effect-auditor` | Audit side-effects, risk, trust tier, and declared dependencies |
+| `interactive-tutorial-builder` | Generate interactive tutorials with goals, exercises, and checkpoints |
+| `skill-performance-metrics` | Summarize execution duration, success rate, and execution evidence |
+| `integration-playground` | Create a disposable fixture environment to exercise skills against local APIs |
+| `contribution-workflow-optimizer` | Inspect changed skills and recommend improvements across standards, docs, tests, and examples |
 
-### 6.3 Flujo de trabajo típico
+### 6.3 Typical workflow
 
 ```mermaid
 flowchart LR
     A[skill-creator] --> B[.skill-sandbox/]
     B --> C[skill-testing-framework]
     C --> D[skill-quality-gate]
-    D --> E{¿aprueba?}
+    D --> E{pass?}
     E -->|no| B
-    E -->|sí| F[.agents/skills/]
+    E -->|yes| F[.agents/skills/]
     F --> G[.claude/skills/ symlink]
 ```
 
 ---
 
-## 7. Evolución y promoción de skills
+## 7. Skill evolution and promotion
 
-Los skills no se agregan directamente al bundle canónico. Pasan por un ciclo de maduración que comienza en el **sandbox** y puede culminar en la **rama canónica**.
+Skills are not added directly to the canonical bundle. They go through a maturation cycle that begins in the **sandbox** and may culminate in the **canonical branch**.
 
-### 7.1 Ciclo de vida
+### 7.1 Lifecycle
 
 ```mermaid
 flowchart LR
     A[.skill-sandbox/ skill-name] --> B[skill-lab.mjs validate]
-    B --> C{¿pasa validación?}
-    C -->|no| D[Corregir contract y metadata]
+    B --> C{passes validation?}
+    C -->|no| D[Fix contract and metadata]
     D --> B
-    C -->|sí| E[Promoción a .agents/skills/]
-    E --> F[Crear .claude/skills/ symlink]
-    F --> G[Actualizar skills-lock.json]
-    G --> H[Actualizar provenance.md]
-    H --> I[Actualizar skills-map.md]
-    I --> J[Ejecutar check-all.mjs]
+    C -->|yes| E[Promotion to .agents/skills/]
+    E --> F[Create .claude/skills/ symlink]
+    F --> G[Update skills-lock.json]
+    G --> H[Update provenance.md]
+    H --> I[Update skills-map.md]
+    I --> J[Run check-all.mjs]
 ```
 
-### 7.2 Promociones históricas
+### 7.2 Historical promotions
 
-#### Primera promoción — 2026-09 (33 skills)
+#### First promotion — 2026-09 (33 skills)
 
-- **Origen:** `.skill-sandbox/` (experimental)
-- **Resultado:** 33 skills promovidos a `.agents/skills/` con symlinks en `.claude/skills/`.
-- **Validación:** Los 33 pasaron `skill-lab.mjs validate --json`; 2 skills de prueba preexistentes (`test-skill`, `test-workflow-improvements`) fallaron y fueron excluidos.
-- **Categorías cubiertas:** Math (pura, aplicada, numérica, optimización, álgebra lineal, probabilidad, criptografía), Physics (cuántica, clásica, termo, astro), Quant Finance (factores, backtest, derivados, portfolio optimization, credit risk, market microstructure, risk, volatility), General Finance (DCF, corporate valuation, portfolio theory), Web3 (smart contracts, tokenomics, consensus, L2, DeFi, governance, privacy, DAOs), DB (relational, NoSQL, design, optimization, migration), SE (architecture, patterns, testing, DevOps, observability, security), CS (algorithms, complexity, distributed, formal methods), Documentation (ADR, audit, glossary, tech writing), Research (scientific hypothesis, experiment design, statistics, reproducibility), Professional Research (market analysis, competitive intel, user/product research).
-- **Método:** Se agregaron contratos (capabilities, outputs, stopCondition, risk, trustTier, Boundary), se validó lote por lote y se promovió vía copia + symlink.
+- **Origin:** `.skill-sandbox/` (experimental)
+- **Result:** 33 skills promoted to `.agents/skills/` with symlinks in `.claude/skills/`.
+- **Validation:** All 33 passed `skill-lab.mjs validate --json`; 2 pre-existing test skills (`test-skill`, `test-workflow-improvements`) failed and were excluded.
+- **Categories covered:** Math (pure, applied, numerical, optimization, linear algebra, probability, cryptography), Physics (quantum, classical, thermo, astro), Quant Finance (factors, backtest, derivatives, portfolio optimization, credit risk, market microstructure, risk, volatility), General Finance (DCF, corporate valuation, portfolio theory), Web3 (smart contracts, tokenomics, consensus, L2, DeFi, governance, privacy, DAOs), DB (relational, NoSQL, design, optimization, migration), SE (architecture, patterns, testing, DevOps, observability, security), CS (algorithms, complexity, distributed, formal methods), Documentation (ADR, audit, glossary, tech writing), Research (scientific hypothesis, experiment design, statistics, reproducibility), Professional Research (market analysis, competitive intel, user/product research).
+- **Method:** Contracts were added (capabilities, outputs, stopCondition, risk, trustTier, Boundary), validated in batches, and promoted via copy + symlink.
 
-#### Segunda promoción — 2026-09 (15 skills: Math + Physics)
+#### Second promotion — 2026-09 (15 skills: Math + Physics)
 
-- **Origen:** `.skill-sandbox/` (experimental)
-- **Resultado:** 15 skills promovidos.
-- **Validación:** Los 15 pasaron `skill-lab.mjs validate --json`; 0 fallos.
-- **Categorías:** Math (7: literature-track, formal-proof, computation-reproducible, teaching-problem-set, grant-structure, presentation-beamer, paper-collaboration); Physics (8: literature-search, experimental-notebook, simulation-setup, data-analysis-root, writing-revtex, talk-design, career-postdoc, reproducibility-archive).
-- **Método:** Contratos completados, validados lote por lote, promovidos vía copia + symlink.
+- **Origin:** `.skill-sandbox/` (experimental)
+- **Result:** 15 skills promoted.
+- **Validation:** All 15 passed `skill-lab.mjs validate --json`; 0 failures.
+- **Categories:** Math (7: literature-track, formal-proof, computation-reproducible, teaching-problem-set, grant-structure, presentation-beamer, paper-collaboration); Physics (8: literature-search, experimental-notebook, simulation-setup, data-analysis-root, writing-revtex, talk-design, career-postdoc, reproducibility-archive).
+- **Method:** Contracts completed, validated in batches, promoted via copy + symlink.
 
-#### Tercera promoción — 2026-09 (19 skills: AI/ML, Security, DevOps, Data Eng, Product)
+#### Third promotion — 2026-09 (19 skills: AI/ML, Security, DevOps, Data Eng, Product)
 
-- **Origen:** `.skill-sandbox/` (experimental)
-- **Resultado:** 19 skills promovidos.
-- **Validación:** Los 19 pasaron `skill-lab.mjs validate --json`; 0 fallos.
-- **Categorías:** AI/ML (4: ml-pipeline, prompt-engineering, model-evaluation, time-series-forecasting); Security (4: security-audit, threat-modeling, privacy-engineering, cryptography-applied); DevOps (5: k8s-orchestration, ci-cd-pipeline, sre-observability, terraform-iac, feature-flags); Data Eng (3: etl-pipeline, warehouse-modeling, streaming); Product (3: prd-writing, ab-testing, okr-planning).
-- **Método:** Contratos completados, `trustTier` corregido (medium → 3), validados en lote, promovidos vía copia + symlink.
+- **Origin:** `.skill-sandbox/` (experimental)
+- **Result:** 19 skills promoted.
+- **Validation:** All 19 passed `skill-lab.mjs validate --json`; 0 failures.
+- **Categories:** AI/ML (4: ml-pipeline, prompt-engineering, model-evaluation, time-series-forecasting); Security (4: security-audit, threat-modeling, privacy-engineering, cryptography-applied); DevOps (5: k8s-orchestration, ci-cd-pipeline, sre-observability, terraform-iac, feature-flags); Data Eng (3: etl-pipeline, warehouse-modeling, streaming); Product (3: prd-writing, ab-testing, okr-planning).
+- **Method:** Contracts completed, `trustTier` corrected (medium → 3), validated in batches, promoted via copy + symlink.
 
-#### Expansión de operaciones y compuertas de calidad — 2026-09 (6 skills)
+#### Operations expansion and quality gates — 2026-09 (6 skills)
 
-- **Origen:** endurecimiento canónico directo después de una auditoría de bundle.
-- **Resultado:** 6 skills estables agregados: `issue-operations`, `pr-operations`, `lockfile-maintenance`, `skill-quality-gate`, `workflow-fixture-author`, `side-effect-auditor`.
-- **Validación:** `check-all.mjs` pasó con 10/10 checks; cobertura de escenarios expandida de 5 a 8 fixtures.
-- **Categorías:** Integrations (issue y PR operations) y Skill Dev (lockfile maintenance, quality gate interpretation, workflow fixture authoring, side-effect auditing).
-- **Método:** preocupaciones operacionales repetidas fueron extraídas en skills explícitas con contrato, reglas, metadata de side-effect, requisitos de evidencia y cobertura de release-gate.
+- **Origin:** direct canonical hardening after a bundle audit.
+- **Result:** 6 stable skills added: `issue-operations`, `pr-operations`, `lockfile-maintenance`, `skill-quality-gate`, `workflow-fixture-author`, `side-effect-auditor`.
+- **Validation:** `check-all.mjs` passed with 10/10 checks; scenario coverage expanded from 5 to 8 fixtures.
+- **Categories:** Integrations (issue and PR operations) and Skill Dev (lockfile maintenance, quality gate interpretation, workflow fixture authoring, side-effect auditing).
+- **Method:** repeated operational concerns were extracted into explicit skills with contract, rules, side-effect metadata, evidence requirements, and release-gate coverage.
 
-### 7.3 Reglas de mantenimiento
+### 7.3 Maintenance rules
 
-Cuando se agrega, renombra o retira un skill:
+When a skill is added, renamed, or removed:
 
-1. Actualizar `docs/agents/provenance.md`.
-2. Actualizar `docs/agents/skills-map.md`.
-3. Actualizar o agregar scenario fixtures bajo `.agents/skills/skill-dev/evaluate-skill/scenarios/` y behavioral fixtures bajo `.agents/skills/skill-dev/evaluate-skill/behavioral-fixtures/` cuando el skill cambia rutas o formas de artefactos.
-4. Ejecutar `validate-skills.mjs`, `audit-semantics.mjs` y `evaluate-scenarios.mjs`.
+1. Update `docs/agents/provenance.md`.
+2. Update `docs/agents/skills-map.md`.
+3. Update or add scenario fixtures under `.agents/skills/skill-dev/evaluate-skill/scenarios/` and behavioral fixtures under `.agents/skills/skill-dev/evaluate-skill/behavioral-fixtures/` when the skill changes artifact paths or forms.
+4. Run `validate-skills.mjs`, `audit-semantics.mjs`, and `evaluate-scenarios.mjs`.
 
 ---
 
-## 8. Vocabulario del método
+## 8. Method vocabulary
 
-El **quirk Method** define términos precisos que se usan throughout el bundle. Se registran en `CONTEXT.md` y `docs/agents/quirk-method.md`.
+The **quirk Method** defines precise terms used throughout the bundle. They are recorded in `CONTEXT.md` and `docs/agents/quirk-method.md`.
 
-| Término | Significado |
+| Term | Meaning |
 |---|---|
-| **quirk Skills** | El bundle de skills propiedad del autor en este repositorio |
-| **quirk Method** | La filosofía de flujo de trabajo que gobierna cómo las skills enrutan trabajo, preservan contexto, producen artefactos, revisan cambios, reparan hallazgos y publican |
-| **Canonical skill** | Una carpeta de skill bajo `.agents/skills/` con un `SKILL.md` de entrada y una entrada coincidente en el lockfile |
-| **Compatibility view** | El árbol de symlinks `.claude/skills/` que expone skills canónicos a consumidores que esperan esa disposición |
-| **Provenance** | El origen y estado de rediseño registrado de un skill, nombre o flujo |
-| **Agent Canvas** | Skill de control de workspace/sesión (`agent-canvas`) para persistencia multi-agente |
-| **Context Engine** | Recuperación dinámica de contexto (`context-engine`) vía RAG desde issues, docs y traces |
-| **MCP Server** | Conexión de datos externa (`mcp-server`) para issues, PRs, traces |
-| **Subagent Swarm** | Roles de sub-agente coordinados (`subagent-swarm`) con contratos de handoff |
-| **Work Item Router** | Script de ruteo (`work-item-router.mjs`) que mapea descripciones a skills |
+| **quirk Skills** | The skill bundle owned by the author in this repository |
+| **quirk Method** | The workflow philosophy that governs how skills route work, preserve context, produce artifacts, review changes, repair findings, and publish |
+| **Canonical skill** | A skill folder under `.agents/skills/` with an entry `SKILL.md` and a matching entry in the lockfile |
+| **Compatibility view** | The `.claude/skills/` symlink tree that exposes canonical skills to consumers expecting that layout |
+| **Provenance** | The recorded origin and redesign status of a skill, name, or workflow |
+| **Agent Canvas** | Workspace/session control skill (`agent-canvas`) for multi-agent persistence |
+| **Context Engine** | Dynamic context retrieval (`context-engine`) via RAG from issues, docs, and traces |
+| **MCP Server** | External data connection (`mcp-server`) for issues, PRs, traces |
+| **Subagent Swarm** | Coordinated sub-agent roles (`subagent-swarm`) with handoff contracts |
+| **Work Item Router** | Routing script (`work-item-router.mjs`) that maps descriptions to skills |
 
 ---
 
-## 9. Referencias
+## 9. References
 
-- `CONTEXT.md` — Vocabulario local y reglas de mantenimiento.
-- `docs/agents/skills-map.md` — Mapa de skills por categoría.
-- `docs/agents/provenance.md` — Origen y estado de rediseño de skills.
-- `docs/agents/quirk-method.md` — Principios, flujo canónico y barra de calidad del método.
-- `docs/agents/skill-inventory.md` — Inventario generado automáticamente de skills canónicos.
-- `docs/agents/skill-lab.md` — Documentación del Skill Lab y sus comandos.
-- `docs/agents/skill-style-guide.md` — Guía de estilo para editar y agregar skills.
+- `CONTEXT.md` — Local vocabulary and maintenance rules.
+- `docs/agents/skills-map.md` — Skill map by category.
+- `docs/agents/provenance.md` — Origin and redesign status of skills.
+- `docs/agents/quirk-method.md` — Principles, canonical flow, and quality bar of the method.
+- `docs/agents/skill-inventory.md` — Automatically generated inventory of canonical skills.
+- `docs/agents/skill-lab.md` — Skill Lab documentation and its commands.
+- `docs/agents/skill-style-guide.md` — Style guide for editing and adding skills.
